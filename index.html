@@ -2173,7 +2173,7 @@ button{cursor:pointer}
 <div class="row" style="margin-top:7px"><button id="qrLogin">扫码登录</button><button id="checkAccount">检查账号</button><button id="logoutBtn">退出登录</button></div>
 <div id="accountInfo" class="subnote">未登录</div>
 <div class="row" style="margin-top:7px"><button id="musicMore">更多设置</button></div>
-<div id="musicStatus" class="subnote">默认接口：https://qijian.vercel.app</div>
+<div id="musicStatus" class="subnote">请先在「设置 → 网易云接口」里填入你的接口地址</div>
 <div id="qrArea" class="qr-box hidden"><img id="qrImage" alt="登录二维码"><span id="qrMessage">等待扫码</span></div>
 </section></div>
 </div>
@@ -2272,7 +2272,7 @@ button{cursor:pointer}
 <button class="nav-row" data-sec="chat"><span class="i">💬</span>聊天与回复设置</button>
 <button class="nav-row" data-sec="pin"><span class="i">🔒</span>锁屏密码</button>
 <button class="nav-row" data-sec="notify"><span class="i">🔔</span>通知</button>
-<button class="nav-row" data-sec="music"><span class="i">♫</span>网易云 API</button>
+<button class="nav-row" data-sec="music"><span class="i">♫</span>网易云接口</button>
 <button class="nav-row" data-sec="data"><span class="i">💾</span>数据管理与备份</button>
 </div>
 
@@ -2428,6 +2428,7 @@ button{cursor:pointer}
 <div style="font-size:13px;margin-top:6px">L 的名称</div><input id="nameL" placeholder="L">
 <div style="font-size:13px;margin-top:6px">微信中 L 的显示名称（留空则用 L 的名称）</div><input id="nameWx" placeholder="">
 <div style="font-size:13px;margin-top:6px">iMessage 中 L 的显示名称（留空则用 L 的名称）</div><input id="nameIm" placeholder="">
+<div style="font-size:13px;margin-top:6px">微信号（ID，显示在微信「我」页面；留空则为 WeChat_user）</div><input id="nameWxId" placeholder="WeChat_user" maxlength="30" autocapitalize="off" autocorrect="off" spellcheck="false">
 </div>
 </div>
 
@@ -2501,8 +2502,8 @@ button{cursor:pointer}
 <!-- 网易云 -->
 <div class="set-sec hidden" id="sec-music">
 <div class="settings-card">
-<h3>网易云 API</h3>
-<input id="apiSetting" placeholder="https://qijian.vercel.app">
+<h3>网易云接口</h3>
+<input id="apiSetting" placeholder="请填入你的网易云接口地址，例如 https://你的接口域名">
 </div>
 </div>
 
@@ -2658,7 +2659,7 @@ window.addEventListener('pagehide',fl);
 window.__s=2;const $=id=>document.getElementById(id);
 window.__s=3;const ls=k=>{try{return LSX.getItem(k)}catch{return null}};
 window.__s=4;const lsSet=(k,v)=>{try{LSX.setItem(k,v);return true}catch{return false}};
-window.__s=5;const DEFAULT_API='https://qijian.vercel.app';
+window.__s=5;const DEFAULT_API='';
 window.__s=6;const DEF_AV='./avatar.png?v=9';
 window.__s=7;const DEF_CALL='./cute.png?v=9';
 window.__s=8;const MOODS=['idle','happy','cute','shy','smile','worry','okfine','eyes_closed','side','cry'];
@@ -3544,7 +3545,7 @@ window.__s=817;const CFG_DEF={
 cardProb:100,
 proactive:30,proactiveMin:30,msgMin:1,msgMax:2,gapMin:1,gapMax:4,rdMin:1,rdMax:4,
 cardMix:30,mixMin:2,mixMax:3,sticker:5,pat:5,quote:5,imQuote:5,wbQuote:5,igQuote:5,callRefuse:10,vcRefuse:10,recall:3,
-cg:5,cgTick:60,cgRefuse:30,rp:3,tf:3,tfRefuse:10,rpRefuse:10,tfMin:1,rpMin:1,meaningfulProb:10,vid:5,kinMin:100,kinMax:500,kinSpecial:20,kinGift:8,kinReq:20,kinAgree:70,kinTick:30,
+cg:5,cgTick:60,cgRefuse:30,rp:3,tf:3,tfRefuse:10,rpRefuse:10,tfMin:1,rpMin:1,meaningfulProb:10,vid:5,kinMin:100,kinMax:500,kinSpecial:20,kinGift:8,kinReq:20,kinPetUse:70,kinAgree:70,kinTick:30,
 momPost:20,momGapMin:30,momGapMax:180,momNMin:2,momNMax:4,momLike:60,momCm:30,
 letter:15,letGapMin:6,letGapMax:24,letNMin:1,letterReply:70,
 petCollect:12,petFav:15,musicInvite:15,musicAccept:80,musicPetLike:40,musicPetSwitch:10,musicPetPause:8,musicPetPlay:10,shopBuy:10,shopSelf:50,shopGift:50,rfAgree:70,rfAgreeRet:70,rfCs:50,wbPost:25,wbGapMin:30,wbGapMax:180,wbNMin:2,wbNMax:4,wbLike:65,wbCm:35,wbCmLike:55,wbCmReply:40,igReact:40,igStory:20,igStGapMin:30,igStGapMax:240,igStNMin:1,igStNMax:3,igNoteReply:60,igNote:25,igNoteGapMin:30,igNoteGapMax:360,wbRepost:15,wbFan:25,wbFanGapMin:60,wbFanGapMax:720
@@ -3611,6 +3612,7 @@ window.__s=850;const PROB_UI=[
 {t:'kinSpecialText',l:'【亲属卡】特殊金额（每个金额之间用「，」分隔，如：520，1314）'},
 {t:'prob',k:'kinSpecial',l:'【亲属卡】使用特殊金额的概率（未命中则在额度范围内随机）'},
 {t:'prob',k:'kinGift',l:'【亲属卡】L 赠送我亲属卡概率（每个判定间隔判定一次，每人最多 3 张）'},
+{t:'prob',k:'kinPetUse',l:'【亲属卡】L 给你转账 / 发红包 / 在商城买东西时，使用你送他的亲属卡支付的概率（卡里额度够才会用；他零钱不足时一定用卡）'},
 {t:'prob',k:'kinReq',l:'【亲属卡】L 请求我增加额度概率（每个判定间隔判定一次，需先送给他卡）'},
 {t:'prob',k:'kinAgree',l:'【亲属卡】我请求 L 增加额度时，他「同意」的概率（拒绝概率 = 100% − 同意概率）'},
 {t:'num',k:'kinTick',l:'【亲属卡】L 赠送 / 请求的判定间隔（分钟）',min:1,max:1440},
@@ -4857,7 +4859,7 @@ try{$('vidProb').oninput=()=>{$('vidProbVal').textContent=$('vidProb').value+'%'
 }catch(__e){__rep(__e,1908)}
 
 /* ================= 设置：导航 / 填充 / 保存 ================= */
-window.__s=1911;const SEC_TITLES={names:'名字设置',portraits:'立绘库',appearance:'外观与桌面',avatars:'头像',probs:'机率设置',icons:'图标更换',widgets:'桌面小组件',cards:'字卡管理',chat:'聊天与回复设置',pin:'锁屏密码',notify:'通知',music:'网易云 API',data:'数据管理与备份'};
+window.__s=1911;const SEC_TITLES={names:'名字设置',portraits:'立绘库',appearance:'外观与桌面',avatars:'头像',probs:'机率设置',icons:'图标更换',widgets:'桌面小组件',cards:'字卡管理',chat:'聊天与回复设置',pin:'锁屏密码',notify:'通知',music:'网易云接口',data:'数据管理与备份'};
 window.__s=1912;let curSec='';
 
 function renderAvHub(){
@@ -4924,7 +4926,7 @@ $('callInterval').value=String(callInterval());
 if(![...$('callInterval').options].some(o=>o.value===$('callInterval').value))$('callInterval').value='60';
 $('swapAvatars').checked=ls('l_swap_avatars')==='1';
 $('patUser').value=ls('l_pat_user')||'';
-$('nameUser').value=ls('l_name_user')||'';$('nameL').value=ls('l_name_pet')||'';$('nameWx').value=ls('l_name_wechat')||'';$('nameIm').value=ls('l_name_imsg')||'';
+$('nameUser').value=ls('l_name_user')||'';$('nameL').value=ls('l_name_pet')||'';$('nameWx').value=ls('l_name_wechat')||'';$('nameIm').value=ls('l_name_imsg')||'';$('nameWxId').value=ls('l_wx_id')||'';
 $('vidProb').value=cfg('vid');$('vidProbVal').textContent=cfg('vid')+'%';
 $('patL').value=ls('l_pat_l')||'';
 renderPreviews();
@@ -5004,6 +5006,7 @@ function apiBase(){
 return(ls('l_netease_api')||$('apiSetting').value||DEFAULT_API).trim().replace(/\/+$/,'');
 }
 async function api(path,auth=false,tries=2){
+if(!apiBase())throw new Error('请先在「设置 → 网易云接口」里填入你的接口地址');
 let url=apiBase()+path;
 if(auth&&LSX.getItem('l_netease_cookie')){
 url+=(url.includes('?')?'&':'?')+'cookie='+encodeURIComponent(LSX.getItem('l_netease_cookie'));
@@ -5478,7 +5481,7 @@ if(activeScreen==='weiboScreen')renderWeibo();
 if(activeScreen==='wechatScreen')renderWechatSuite();
 if(activeScreen==='imsgContactsScreen')renderImContacts();
 }
-try{[['nameUser','l_name_user'],['nameL','l_name_pet'],['nameWx','l_name_wechat'],['nameIm','l_name_imsg']].forEach(([id,k])=>{
+try{[['nameUser','l_name_user'],['nameL','l_name_pet'],['nameWx','l_name_wechat'],['nameIm','l_name_imsg'],['nameWxId','l_wx_id']].forEach(([id,k])=>{
 $(id).onchange=()=>{
 const v=$(id).value.trim();
 v?lsSet(k,v):LSX.removeItem(k);
@@ -6617,13 +6620,24 @@ if(hiY<1)return hi;
 const loY=Math.min(hiY,Math.max(1,Math.ceil(loC/100)));
 return Math.min(hi,randInt(loY,hiY)*100);
 }
+/* 对方手里本月可用、额度够 minCents 的亲属卡（你送给他的），额度最多的优先 */
+function petKinCard(minCents){
+try{return kinUsable('pet').filter(c=>kinRemain(c)>=(minCents||100)).sort((a,b)=>kinRemain(b)-kinRemain(a))[0]||null}catch(e){return null}
+}
 function lMaybeMoney(){
 const kind=chance(cfg('rp'))?'rp':chance(cfg('tf'))?'tf':null;
 if(!kind)return;
-const amt=pickPetMoneyCents(W.bal.pet,kind);
+/* 有可用亲属卡时：零钱不足一定用卡，否则按「亲属卡使用概率」决定用卡还是用零钱 */
+const card=petKinCard(100);
+const useKin=!!card&&(W.bal.pet<100||chance(cfg('kinPetUse')));
+const amt=pickPetMoneyCents(useKin?kinRemain(card):W.bal.pet,kind);
 if(amt<1)return;
-const r=sendMoney(kind,'pet','me',amt,trimEnd(randomCard()).slice(0,20));
-if(r.tx)addMsg({m:0,k:kind,tid:r.tx.id},{notify:true});
+const note=trimEnd(randomCard()).slice(0,20);
+const r=useKin?sendMoney(kind,'pet','me',amt,note,{src:'kin',kid:card.id}):sendMoney(kind,'pet','me',amt,note);
+if(r.tx){
+addMsg({m:0,k:kind,tid:r.tx.id},{notify:true});
+if(useKin)addMsg({k:'sys',t:wechatName()+' 使用亲属卡（尾号'+kinTail(card)+'）向你'+(kind==='rp'?'发了红包':'转账')+' ¥'+yuan(amt)});
+}
 }
 
 /* ================= 第2轮：亲属卡全功能 ================= */
@@ -7513,8 +7527,32 @@ g3.append(r);
 box.append(g3);
 }
 
+/* 修改微信号（ID）：点「我」页面里的微信号即可 */
+function openWxIdModal(onSaved){
+showModal(c=>{
+c.append(mel('h3','','修改微信号'));
+c.append(mel('div','subnote','显示在「我」页面。留空则使用默认：WeChat_user'));
+const inp=mel('input');
+inp.placeholder='WeChat_user';inp.maxLength=30;inp.value=ls('l_wx_id')||'';
+inp.setAttribute('autocapitalize','off');inp.setAttribute('autocorrect','off');inp.spellcheck=false;
+c.append(inp);
+setTimeout(()=>inp.focus(),40);
+const save=()=>{
+const v=inp.value.trim();
+v?lsSet('l_wx_id',v):LSX.removeItem('l_wx_id');
+closeModal();
+if(onSaved)onSaved(v||'WeChat_user');
+toast('微信号已更新');
+};
+inp.addEventListener('keydown',e=>{if(e.key==='Enter')save()});
+const row=mel('div','row');
+row.append(btn('取消',closeModal),btn('保存',save,'pri'));
+c.append(row);
+});
+}
 function renderWechatMe(box){
-box.append(renderWechatTop('我',btn('⋯',()=>toast('微信号：'+(ls('l_wx_id')||'lisaaa_0823_li')),'wx-top-btn')));
+let idEl=null;
+box.append(renderWechatTop('我',btn('⋯',()=>openWxIdModal(v=>{if(idEl)idEl.textContent='微信号：'+v+'  ✎'}),'wx-top-btn')));
 
 const head=mel('div','wx-me-head');
 const avBtn=mel('button','wx-me-av-btn');
@@ -7531,8 +7569,11 @@ toast('头像已更新');
 const info=mel('div','wx-me-info');
 info.append(
 mel('div','wx-me-name',userName()),
-mel('div','wx-me-id','微信号：'+(ls('l_wx_id')||'lisaaa_0823_li'))
+(idEl=mel('div','wx-me-id','微信号：'+(ls('l_wx_id')||'WeChat_user')+'  ✎'))
 );
+idEl.style.cursor='pointer';
+idEl.title='点击修改微信号';
+idEl.onclick=()=>openWxIdModal(v=>{idEl.textContent='微信号：'+v+'  ✎'});
 head.append(avBtn,info);
 box.append(head);
 
@@ -8922,7 +8963,19 @@ const a=toMe?addrCur():paddrCur(),addr=Object.assign({},a,{name:toMe?addrName(a)
 const it={gid:g.id,name:g.name,img:gCover(g),spec:sp,specTxt:specText(sp),price:g.price,orig:g.orig||0,qty};
 const o={id:uid(),ono:orderNo(),gid:g.id,name:g.name,img:gCover(g),price:g.price*qty+ship,goods:g.price*qty,ship,shop:g.shop||'精选小店',items:[it],note:'',buyer:'pet',to:toMe?'me':'pet',kind:toMe?'gift':'self',pay:'w',st:'paid',ts:now,addr,logs:[]};
 g.stock=Math.max(0,gStock(g)-qty);g.sales=(g.sales||0)+qty;saveShop();
-ordInit(o);ORD.unshift(o);saveOrd();ordAfterCreate(o);
+ordInit(o);
+/* 亲属卡够付、并且命中概率 → 用亲属卡支付，记入亲属卡使用记录 */
+try{
+const kc=petKinCard(o.price);
+if(kc&&chance(cfg('kinPetUse'))){
+kc.used+=o.price;
+const tx={id:uid(),type:'adj',from:'pet',to:'shop',amt:o.price,note:'商城：'+o.name.slice(0,14),ts:now,st:'received',at:now,shops:[o.shop],oids:[o.id],src:'kin',kid:kc.id};
+W.tx.unshift(tx);saveWallet();
+o.pay='k';o.payTx=tx.id;
+o.logs.push({t:'已付款',ts:now,note:'支付方式：亲属卡'});
+}
+}catch(e){}
+ORD.unshift(o);saveOrd();ordAfterCreate(o);
 try{if(activeScreen==='ordersScreen')RENDER.ordersScreen()}catch(e){}
 return o;
 }
