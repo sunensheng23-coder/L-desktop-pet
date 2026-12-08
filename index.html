@@ -109,7 +109,7 @@ button{cursor:pointer}
 .wx-me-av-btn img{width:64px;height:64px;border-radius:8px;object-fit:cover;background:#ddd;display:block}
 .wx-me-info{flex:1;min-width:0}
 .wx-me-name{font-size:17px;font-weight:700;margin-bottom:6px}
-.wx-me-id{font-size:13px;color:#777}
+.wx-me-id{display:inline-block;font-size:13px;color:#576b95;padding:6px 10px;margin-left:-10px;border-radius:6px;word-break:break-all}.wx-me-id:active{background:#0001}
 .wx-me-row{display:flex;align-items:center;justify-content:space-between;width:100%;background:#fff;border:0;border-bottom:1px solid #f0f0f0;padding:14px 16px;font-size:15px;text-align:left}
 .wx-me-row:last-child{border-bottom:0}
 .wx-me-left{display:flex;align-items:center;gap:12px}
@@ -2378,17 +2378,6 @@ button{cursor:pointer}
 <button id="cardMore" class="hidden" style="margin-top:8px">显示更多</button>
 </div>
 </div>
-<div id="cardsPagePet" class="hidden">
-<div class="settings-card">
-<h3>L 加入的字卡</h3>
-<div class="subnote">这里是 L 从你说的话里自己加入的字卡（和「他的手机」里的收藏是两回事），和主字卡库分开存放，方便单独管理。回复抽字卡时，两个库混在同一个池子里，使用概率一起算。</div>
-<input id="petCardSearch" placeholder="搜索 L 加入的字卡">
-<div class="subnote" id="petCardCount"></div>
-<div id="petCardList"></div>
-<button id="petCardMore" class="hidden" style="margin-top:8px">显示更多</button>
-<div class="row" style="margin-top:8px"><button id="petCardClear">清空 L 加入的字卡</button></div>
-</div>
-</div>
 <div id="cardsPageImp" class="hidden">
 <div class="settings-card">
 <h3>导入设置</h3>
@@ -3361,11 +3350,7 @@ return lib;
 let CL;try{CL=loadLib()
 }catch(__e){__rep(__e,671)}
 function saveLib(){if(!lsSet('l_cardlib',JSON.stringify(CL)))toast('存储空间不足，字卡未能保存')}
-/* ===== L 加入的字卡库：L 从我说的话里自己加的，独立存放；抽取时和主字卡库混在同一个池子里 ===== */
-function loadPetLib(){const x=J('l_cardlib_pet',null);return{cards:(x&&Array.isArray(x.cards))?x.cards.filter(c=>c&&typeof c.t==='string'&&c.t.trim()):[]}}
-let PCL;try{PCL=loadPetLib()}catch(__e){PCL={cards:[]}}
-function savePetLib(){if(!lsSet('l_cardlib_pet',JSON.stringify(PCL)))toast('存储空间不足，L 加入的字卡未能保存')}
-function getCards(){const a=CL.cards.map(c=>c.t).concat(PCL.cards.map(c=>c.t)).filter(s=>s&&s.trim());return a.length?a:defaultCards}
+function getCards(){const a=CL.cards.map(c=>c.t).filter(s=>s&&s.trim());return a.length?a:defaultCards}
 function randomCard(){return pick(getCards())}
 window.__s=675;const trimEnd=s=>s.replace(/[\s。，、；,.;]+$/,'');
 function joinCards(n){
@@ -3435,29 +3420,6 @@ r.append(t,s,x);box.append(r);
 if(!list.length)box.innerHTML='<div class="empty-tip">没有符合的字卡</div>';
 $('cardMore').classList.toggle('hidden',list.length<=cardLimit);
 }
-let petCardLimit=60;
-function renderPetCards(reset){
-if(reset)petCardLimit=60;
-const qe=$('petCardSearch');if(!qe)return;
-const q=qe.value.trim().toLowerCase();
-const list=PCL.cards.filter(c=>!q||c.t.toLowerCase().includes(q));
-$('petCardCount').textContent='L 加入共 '+PCL.cards.length+' 张，当前显示 '+Math.min(list.length,petCardLimit)+' / '+list.length+' 张';
-const box=$('petCardList');box.replaceChildren();
-list.slice(0,petCardLimit).forEach(c=>{
-const r=document.createElement('div');r.className='cardrow';r.dataset.id=c.id;
-const t=document.createElement('div');t.className='t';t.textContent=c.t;
-const mv=document.createElement('button');mv.textContent='移入主库';mv.style.cssText='flex:none;padding:5px 8px;font-size:12px';
-mv.onclick=()=>{PCL.cards=PCL.cards.filter(k=>k.id!==c.id);savePetLib();CL.cards.unshift({id:uid(),t:c.t,c:''});saveLib();refreshCatSelects();renderPetCards();renderCards();toast('已移入主字卡库（未分组）')};
-const x=document.createElement('button');x.className='x';x.textContent='✕';
-x.onclick=()=>{PCL.cards=PCL.cards.filter(k=>k.id!==c.id);savePetLib();renderPetCards()};
-r.append(t,mv,x);box.append(r);
-});
-if(!list.length)box.innerHTML='<div class="empty-tip">L 还没有往字卡库加过你说的话</div>';
-$('petCardMore').classList.toggle('hidden',list.length<=petCardLimit);
-}
-try{$('petCardSearch').oninput=()=>renderPetCards(true);$('petCardMore').onclick=()=>{petCardLimit+=60;renderPetCards()};
-$('petCardClear').onclick=()=>{if(!PCL.cards.length)return toast('L 还没有加入过字卡');if(!confirm('清空 L 加入的全部字卡？（主字卡库不受影响）'))return;PCL.cards=[];savePetLib();renderPetCards(true)};
-}catch(__e){__rep(__e,742)}
 try{$('cardMore').onclick=()=>{cardLimit+=60;renderCards()};
 }catch(__e){__rep(__e,743)}
 try{$('cardSearch').oninput=()=>renderCards(true);
@@ -3548,7 +3510,7 @@ cardMix:30,mixMin:2,mixMax:3,sticker:5,pat:5,quote:5,imQuote:5,wbQuote:5,igQuote
 cg:5,cgTick:60,cgRefuse:30,rp:3,tf:3,tfRefuse:10,rpRefuse:10,tfMin:1,rpMin:1,meaningfulProb:10,vid:5,kinMin:100,kinMax:500,kinSpecial:20,kinGift:8,kinReq:20,kinPetUse:70,kinAgree:70,kinTick:30,
 momPost:20,momGapMin:30,momGapMax:180,momNMin:2,momNMax:4,momLike:60,momCm:30,
 letter:15,letGapMin:6,letGapMax:24,letNMin:1,letterReply:70,
-petCollect:12,petFav:15,musicInvite:15,musicAccept:80,musicPetLike:40,musicPetSwitch:10,musicPetPause:8,musicPetPlay:10,shopBuy:10,shopSelf:50,shopGift:50,rfAgree:70,rfAgreeRet:70,rfCs:50,wbPost:25,wbGapMin:30,wbGapMax:180,wbNMin:2,wbNMax:4,wbLike:65,wbCm:35,wbCmLike:55,wbCmReply:40,igReact:40,igStory:20,igStGapMin:30,igStGapMax:240,igStNMin:1,igStNMax:3,igNoteReply:60,igNote:25,igNoteGapMin:30,igNoteGapMax:360,wbRepost:15,wbFan:25,wbFanGapMin:60,wbFanGapMax:720
+petFav:15,musicInvite:15,musicAccept:80,musicPetLike:40,musicPetSwitch:10,musicPetPause:8,musicPetPlay:10,shopBuy:10,shopSelf:50,shopGift:50,rfAgree:70,rfAgreeRet:70,rfCs:50,wbPost:25,wbGapMin:30,wbGapMax:180,wbNMin:2,wbNMax:4,wbLike:65,wbCm:35,wbCmLike:55,wbCmReply:40,igReact:40,igStory:20,igStGapMin:30,igStGapMax:240,igStNMin:1,igStNMax:3,igNoteReply:60,igNote:25,igNoteGapMin:30,igNoteGapMax:360,wbRepost:15,wbFan:25,wbFanGapMin:60,wbFanGapMax:720
 };
 window.__s=826;const cfgAll=()=>J('l_cfg',{});
 window.__s=827;const cfg=k=>{const v=cfgAll()[k];return typeof v==='number'?v:CFG_DEF[k]};
@@ -3576,8 +3538,7 @@ return list;
 
 window.__s=850;const PROB_UI=[
 {t:'prob',k:'cardProb',l:'回复使用字卡库概率（微信 / iMessage / 微博通用）'},
-{t:'prob',k:'petCollect',l:'【字卡】L 把我说的话加入字卡库的概率（我每发一条文字判定一次）'},
-{t:'prob',k:'petFav',l:'【收藏】L 收藏我发的内容（文字 / 图片 / 表情包，显示在「他的手机」里）的概率（我每发一条判定一次；只有文字才会另外判定「加入字卡库」）'},
+{t:'prob',k:'petFav',l:'【收藏】L 收藏我发的内容（文字 / 图片 / 表情包，显示在「他的手机」里）的概率（我每发一条判定一次）'},
 {t:'prob',k:'proactive',l:'L 主动发消息概率（你离开后回来时判定）'},
 {t:'num',k:'proactiveMin',l:'离线满多少分钟才可能触发',min:0,max:10080},
 {t:'range',k:['msgMin','msgMax'],l:'可连续发送消息数量（最小～最大，微信 / iMessage / 微博私信 / Instagram 私信通用）',min:1,max:30},
@@ -4138,29 +4099,11 @@ function setTyping(on){
 const showAnim=on&&getWxPrefs().replyAnim;
 $('chatTitle').textContent=showAnim?wechatName()+' 正在输入…':wechatName();
 }
-function petMaybeCollect(text){
-try{
-const t=String(text||'').trim();
-if(t.length<2||t.length>60||/^https?:\/\//i.test(t))return;
-if(!chance(cfg('petCollect')))return;
-if(CL.cards.some(c=>c.t===t)||PCL.cards.some(c=>c.t===t))return;
-setTimeout(()=>{
-try{
-if(PCL.cards.some(c=>c.t===t))return;
-PCL.cards.unshift({id:uid(),t,ts:Date.now()});
-savePetLib();
-addMsg({k:'sys',t:wechatName()+' 把你说的话加入了字卡库：「'+(t.length>16?t.slice(0,16)+'…':t)+'」',go:'petcards'});
-try{renderPetCards()}catch(e){}
-}catch(e){}
-},randInt(2500,7000));
-}catch(e){}
-}
 function sendMessage(){
 const input=$('messageInput');
 const text=input.value.trim();
 if(!text)return;
 addMsg({m:1,t:text,q:quoteRef});
-petMaybeCollect(text);
 try{window.petMaybeFav&&window.petMaybeFav(text)}catch(e){}
 clearQuote();
 input.value='';
@@ -4226,7 +4169,7 @@ function makeCardText(){
 if(!chance(cfg('cardProb'))){
 return pick(fallbackReplies);
 }
-if((CL.cards.length+PCL.cards.length)>=2&&chance(cfg('cardMix')))return joinCards(randInt(cfg('mixMin'),cfg('mixMax')));
+if(CL.cards.length>=2&&chance(cfg('cardMix')))return joinCards(randInt(cfg('mixMin'),cfg('mixMax')));
 return randomCard();
 }
 async function lRespond(opts={}){
@@ -4903,8 +4846,8 @@ if(curSec==='widgets')renderWidgetSet();
 if(curSec==='probs'){curPG='';renderProbs()}
 if(curSec==='cards')setCardTab('lib');else renderSetRight();
 }
-function renderSetRight(){const r=$('setRight');if(!r)return;r.replaceChildren();if(curSec!=='cards')return;[['lib','字卡库'],['pet','L 加的字卡'],['imp','字卡导入']].forEach(([k,n])=>{const b=document.createElement('button');b.className='set-tab'+(cardTab===k?' on':'');b.textContent=n;b.onclick=()=>setCardTab(k);r.append(b)})}
-function setCardTab(t){cardTab=t;$('cardsPageLib').classList.toggle('hidden',t!=='lib');$('cardsPagePet').classList.toggle('hidden',t!=='pet');$('cardsPageImp').classList.toggle('hidden',t!=='imp');if(t==='pet')renderPetCards(true);renderSetRight();document.querySelector('#settingsScreen .app-body').scrollTop=0}
+function renderSetRight(){const r=$('setRight');if(!r)return;r.replaceChildren();if(curSec!=='cards')return;[['lib','字卡库'],['imp','字卡导入']].forEach(([k,n])=>{const b=document.createElement('button');b.className='set-tab'+(cardTab===k?' on':'');b.textContent=n;b.onclick=()=>setCardTab(k);r.append(b)})}
+function setCardTab(t){cardTab=t;$('cardsPageLib').classList.toggle('hidden',t!=='lib');$('cardsPageImp').classList.toggle('hidden',t!=='imp');renderSetRight();document.querySelector('#settingsScreen .app-body').scrollTop=0}
 function openSettings(sec){setScreen('settingsScreen');showSec(sec||'')}
 try{document.querySelectorAll('.nav-row').forEach(b=>b.onclick=()=>showSec(b.dataset.sec));
 }catch(__e){__rep(__e,1953)}
@@ -7552,7 +7495,7 @@ c.append(row);
 }
 function renderWechatMe(box){
 let idEl=null;
-box.append(renderWechatTop('我',btn('⋯',()=>openWxIdModal(v=>{if(idEl)idEl.textContent='微信号：'+v+'  ✎'}),'wx-top-btn')));
+box.append(renderWechatTop('我',btn('⋯',()=>openWxIdModal(v=>{if(idEl)idEl.textContent='微信号：'+v+''}),'wx-top-btn')));
 
 const head=mel('div','wx-me-head');
 const avBtn=mel('button','wx-me-av-btn');
@@ -7569,11 +7512,11 @@ toast('头像已更新');
 const info=mel('div','wx-me-info');
 info.append(
 mel('div','wx-me-name',userName()),
-(idEl=mel('div','wx-me-id','微信号：'+(ls('l_wx_id')||'WeChat_user')+'  ✎'))
+(idEl=mel('div','wx-me-id','微信号：'+(ls('l_wx_id')||'WeChat_user')+''))
 );
 idEl.style.cursor='pointer';
 idEl.title='点击修改微信号';
-idEl.onclick=()=>openWxIdModal(v=>{idEl.textContent='微信号：'+v+'  ✎'});
+idEl.onclick=()=>openWxIdModal(v=>{idEl.textContent='微信号：'+v+''});
 head.append(avBtn,info);
 box.append(head);
 
@@ -7800,7 +7743,6 @@ function gotoLink(g){
 if(!g)return;
 if(g.startsWith('ord:')){const _oid=g.slice(4);setScreen('ordersScreen');setTimeout(()=>{try{openOrderDetail(_oid)}catch(e){}},60)}
 else if(g.startsWith('petphone')){window.ppOpen((g.split(':')[1])||'fav')}
-else if(g==='petcards'){openSettings('cards');setTimeout(()=>{try{setCardTab('pet')}catch(e){}},60)}
 else if(g==='mom'){wxSubPage='moments';setScreen('wechatScreen')}
 else if(g==='let')setScreen('lettersScreen');
 else if(g.startsWith('let:')){const id=g.slice(4);setScreen('lettersScreen');setTimeout(()=>openLetter(id),80)}
@@ -12554,7 +12496,7 @@ audio.pause();toast(petName()+' 暂停了歌曲');muSend({m:0,ev:'pause',song:mu
 }
 },60000);
 }catch(__e){__rep(__e,9198)}
-/* ===== 他的手机：L 收藏的消息 / 购物记录 / 喜欢的歌（收藏 ≠ 加入字卡库，两个功能各自独立） ===== */
+/* ===== 他的手机：L 收藏的消息 / 购物记录 / 喜欢的歌 ===== */
 let ppTab='fav',ppResolving=false;
 const petFavs=()=>{const a=J('l_pet_favs',[]);return Array.isArray(a)?a:[]};
 function ppThumbData(src,max){
