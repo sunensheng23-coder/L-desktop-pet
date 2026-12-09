@@ -7,6 +7,8 @@
 <meta name="theme-color" content="#f4eee9">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="葙载·XLoad">
+<meta name="application-name" content="葙载·XLoad">
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
 <title>葙载 XLoad</title>
@@ -14758,9 +14760,10 @@ if(!fv){fv=document.createElement('link');fv.id='homeFavicon';fv.rel='icon';head
 fv.href=icon;
 if(mf){
 const mime=(icon.match(/^data:([^;]+);/)||[])[1]||'image/png';
-fetch(__origManifestHref).then(r=>r.json()).catch(()=>({name:document.title||'L',short_name:document.title||'L',display:'standalone',background_color:'#f4eee9',theme_color:'#f4eee9'})).then(m=>{
+fetch(__origManifestHref).then(r=>r.json()).catch(()=>({name:'葙载·XLoad',short_name:'葙载·XLoad',display:'standalone',background_color:'#f4eee9',theme_color:'#f4eee9'})).then(m=>{
 const abs=u=>{try{return new URL(u,location.href).href}catch(e){return u}};
 const base=location.href.split('#')[0].split('?')[0];
+m.name='葙载·XLoad';m.short_name='葙载·XLoad';
 m.start_url=m.start_url?abs(m.start_url):base;
 if(m.scope)m.scope=abs(m.scope);
 if(m.id)m.id=abs(m.id);
