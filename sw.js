@@ -1,12 +1,12 @@
 
 /* L · Pocket Companion — Service Worker（离线优先 · 安全更新）
  * 改了 sw.js 本身或想强制所有设备换新缓存时，把 VERSION 加 1 即可。 */
-const VERSION='v11';
+const VERSION='v12';
 const CACHE='l-companion-'+VERSION;          // 程序外壳（随版本更换）
 const RUNTIME='l-companion-runtime';         // 运行时资源（图片、字体等，跨版本保留）
 const KEEP=[CACHE,RUNTIME];
 const RUNTIME_MAX=150;                       // 运行时缓存最多条数，防止撑爆 iPhone 存储
-const CORE=['./index.html','./manifest.json','./idle.png','./avatar.png'];
+const CORE=['./index.html','./manifest.json','./icon-192.png','./icon-512.png','./idle.png','./avatar.png'];
 /* 页面里实际使用的是带 ?v=9 的地址，且表情立绘会随机切换：一并预缓存，首次联网后断网也能完整显示 */
 const MOODS=['idle','happy','cute','shy','smile','worry','okfine','eyes_closed','side','cry'];
 const ASSETS=['avatar','cute'].concat(MOODS).map(n=>'./'+n+'.png?v=9').concat(['./avatar.png','./cute.png']);
@@ -80,7 +80,7 @@ return new Response(OFFLINE_HTML,{status:200,headers:{'Content-Type':'text/html;
 /* 后台更新外壳；内容真的变了才通知页面「新版本已下载」 */
 async function updateShell(){
 try{
-const res=await fetch('./index.html',{cache:'no-cache'});
+const res=await fetch('./index.html',{cache:'no-store'});
 if(!res.ok||!(res.headers.get('content-type')||'').includes('text/html'))return;   // 防止把断网认证页等写进缓存
 const cache=await caches.open(CACHE);
 const oldRes=await cache.match('./index.html');
@@ -100,7 +100,7 @@ cs.forEach(c=>c.postMessage({type:'SHELL_UPDATED',version:VERSION}));
 
 /* 其他资源：优先缓存，同时后台刷新（stale-while-revalidate） */
 async function handleAsset(event,req,sameOrigin){
-const cached=(await caches.match(req))||(sameOrigin?await caches.match(req,{ignoreSearch:true}):undefined);   // 版本参数变化时仍可离线回退
+const cached=await caches.match(req)||(sameOrigin?await caches.match(req,{ignoreSearch:true}):undefined);   // 版本参数变化时仍可离线回退
 const fetching=fetch(req,{cache:'no-cache'}).then(async res=>{
 if(res&&(res.status===200||res.type==='opaque')){
 const name=sameOrigin&&isCore(req.url)?CACHE:RUNTIME;
@@ -123,4 +123,3 @@ const keys=await cache.keys();
 for(let i=0;i<keys.length-RUNTIME_MAX;i++)await cache.delete(keys[i]);
 }catch(_){}
 }
-
