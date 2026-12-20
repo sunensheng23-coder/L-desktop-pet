@@ -304,6 +304,15 @@ button{cursor:pointer}
 .cardrow .t{flex:1;word-break:break-all;line-height:1.45}
 .cardrow select{width:92px!important;flex:none;padding:6px!important;font-size:12px}
 .cardrow .x{flex:none;background:none!important;color:#c0614b!important;padding:6px!important;font-size:15px!important}
+#cardSearch{font-size:16px}
+.cardrow,.cardrow button,.cardrow select,#cardBatchToggle,#cardBatchBar button{touch-action:manipulation}
+.cardrow .card-check{width:20px;height:20px;flex:none;margin:0;accent-color:#c0614b}
+.cardrow.batch{cursor:pointer}
+.cardrow.batch.selected{background:#fff5f2}
+#cardBatchBar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+#cardBatchBar.hidden{display:none}
+#cardBatchCount{font-size:13px;color:#888;margin-right:auto}
+#cardBatchDelete{color:#c0392b!important}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .chip{background:#eff1f6;border-radius:14px;padding:5px 6px 5px 11px;font-size:12px;display:flex;align-items:center;gap:4px}
 .chip button{padding:0 6px!important;background:none!important;color:#c0614b!important;font-size:14px!important}
@@ -3181,6 +3190,8 @@ if(enterBtn2)enterBtn2.addEventListener('click',dismiss);
 <input id="cardSearch" placeholder="搜索字卡关键词">
 <select id="cardFilter"></select>
 <div class="subnote" id="cardCount"></div>
+<div class="row" style="margin:8px 0"><button id="cardBatchToggle" type="button">批量删除</button></div>
+<div id="cardBatchBar" class="hidden"><span id="cardBatchCount">已选 0 张</span><button id="cardBatchAll" type="button">全选当前筛选</button><button id="cardBatchDelete" type="button">删除选中</button><button id="cardBatchCancel" type="button">取消</button></div>
 <div id="cardList"></div>
 <button id="cardMore" class="hidden" style="margin-top:8px">显示更多</button>
 </div>
@@ -4250,32 +4261,39 @@ saveLib();refreshCatSelects();renderCards();
 d.append(x);box.append(d);
 });
 }
-window.__s=722;let cardLimit=60;
+window.__s=722;let cardLimit=60;let cardBatchMode=false;const cardBatchSel=new Set();let cardFiltered=[];
+function cardBatchUI(){const bar=$('cardBatchBar');if(bar)bar.classList.toggle('hidden',!cardBatchMode);const t=$('cardBatchToggle');if(t)t.textContent=cardBatchMode?'退出批量删除':'批量删除';const c=$('cardBatchCount');if(c)c.textContent='已选 '+cardBatchSel.size+' 张';const d=$('cardBatchDelete');if(d)d.disabled=!cardBatchSel.size}
+function cardBatchExit(){cardBatchMode=false;cardBatchSel.clear();cardBatchUI();renderCards()}
 function renderCards(resetLimit){
 if(resetLimit)cardLimit=60;
 const q=$('cardSearch').value.trim().toLowerCase(),f=$('cardFilter').value||'';
-const list=CL.cards.filter(c=>(f==='__all'||c.c===f)&&(!q||c.t.toLowerCase().includes(q)));
+const list=CL.cards.filter(c=>(f==='__all'||c.c===f)&&(!q||c.t.toLowerCase().includes(q)));cardFiltered=list;cardBatchUI();
 $('cardCount').textContent=`字卡库共 ${CL.cards.length} 张，当前显示 ${Math.min(list.length,cardLimit)} / ${list.length} 张`;
 const box=$('cardList');box.replaceChildren();
 list.slice(0,cardLimit).forEach(c=>{
-const r=document.createElement('div');r.className='cardrow';r.dataset.id=c.id;
+const r=document.createElement('div');r.className='cardrow'+(cardBatchMode?' batch':'')+(cardBatchSel.has(c.id)?' selected':'');r.dataset.id=c.id;
 const t=document.createElement('div');t.className='t';t.textContent=c.t;
+if(cardBatchMode){const cb=document.createElement('input');cb.type='checkbox';cb.className='card-check';cb.checked=cardBatchSel.has(c.id);cb.setAttribute('aria-label','选择字卡');cb.onclick=e=>e.stopPropagation();cb.onchange=()=>{cb.checked?cardBatchSel.add(c.id):cardBatchSel.delete(c.id);r.classList.toggle('selected',cb.checked);cardBatchUI()};r.append(cb);r.onclick=e=>{if(e.target.closest('select,button,input'))return;cb.checked=!cb.checked;cb.onchange()}}
 const s=document.createElement('select');
 [['','未分组'],...CL.cats.map(v=>[v,v])].forEach(([v,n])=>{const o=document.createElement('option');o.value=v;o.textContent=n;s.append(o)});
 s.value=c.c;
 s.onchange=()=>{c.c=s.value;saveLib();refreshCatSelects()};
 const x=document.createElement('button');x.className='x';x.textContent='✕';
 x.onclick=()=>{CL.cards=CL.cards.filter(k=>k.id!==c.id);saveLib();refreshCatSelects();renderCards()};
-r.append(t,s,x);box.append(r);
+if(cardBatchMode)x.classList.add('hidden');r.append(t,s,x);box.append(r);
 });
 if(!list.length)box.innerHTML='<div class="empty-tip">没有符合的字卡</div>';
 $('cardMore').classList.toggle('hidden',list.length<=cardLimit);
 }
  try{$('cardMore').onclick=()=>{cardLimit+=60;renderCards()};
 }catch(__e){__rep(__e,743)}
-try{$('cardSearch').oninput=()=>renderCards(true);
+try{$('cardSearch').oninput=()=>{cardBatchSel.clear();renderCards(true)};
 }catch(__e){__rep(__e,744)}
-try{$('cardFilter').onchange=()=>renderCards(true);
+try{$('cardBatchToggle').onclick=()=>{cardBatchMode=!cardBatchMode;if(!cardBatchMode)cardBatchSel.clear();cardBatchUI();renderCards()};}catch(__e){__rep(__e,7451)}
+try{$('cardBatchCancel').onclick=()=>cardBatchExit();}catch(__e){__rep(__e,7452)}
+try{$('cardBatchAll').onclick=()=>{cardFiltered.forEach(c=>cardBatchSel.add(c.id));cardBatchUI();renderCards()};}catch(__e){__rep(__e,7453)}
+try{$('cardBatchDelete').onclick=()=>{if(!cardBatchSel.size)return toast('请先选择要删除的字卡');if(!confirm('确定删除选中的 '+cardBatchSel.size+' 张字卡吗？此操作无法撤销。'))return;CL.cards=CL.cards.filter(c=>!cardBatchSel.has(c.id));cardBatchSel.clear();cardBatchMode=false;saveLib();refreshCatSelects();cardBatchUI();renderCards();toast('已删除')};}catch(__e){__rep(__e,7454)}
+try{$('cardFilter').onchange=()=>{cardBatchSel.clear();renderCards(true)};
 }catch(__e){__rep(__e,745)}
 try{$('addCard').onclick=()=>{
 const t=$('newCardText').value.trim();
