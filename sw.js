@@ -1,7 +1,8 @@
 
-/* L · Pocket Companion — Service Worker（离线优先 · 安全更新）
- * 改了 sw.js 本身或想强制所有设备换新缓存时，把 VERSION 加 1 即可。 */
-const VERSION='v12';
+/* 葙载 · L Pocket Companion — Service Worker（离线优先 · 安全更新）
+ * ★ 每一次更新都要一并更新版本号：本文件 VERSION +1，并同步 index 的 XZ_SW_VER、
+ *   meta xz-version＋XZ_VERSION、mainApp 尾部 XZ_MAIN_END 标记（四件套一起 bump）。 */
+const VERSION='v13';
 const CACHE='l-companion-'+VERSION;          // 程序外壳（随版本更换）
 const RUNTIME='l-companion-runtime';         // 运行时资源（图片、字体等，跨版本保留）
 const KEEP=[CACHE,RUNTIME];
@@ -13,6 +14,9 @@ const ASSETS=['avatar','cute'].concat(MOODS).map(n=>'./'+n+'.png?v=9').concat(['
 const FONT_HOSTS=['fonts.googleapis.com','fonts.gstatic.com'];
 /* 同源下的 AI / 接口路径：永远不缓存、不拦截，避免旧缓存伪装成功 */
 const NO_CACHE=/^\/(api|v1|ai|chat|completions?)(\/|$)/i;
+/* 完整性校验：截断的 index.html 绝不写进缓存（旧缓存继续可用） */
+function shellComplete(t){return typeof t==='string'&&t.length>500000&&t.includes('葙载')&&t.includes('id="mainApp"')&&t.includes('window.__appReady=1')&&/XZ_MAIN_END_\d{8}/.test(t)&&/<\/html>\s*$/.test(t)}
+async function validShell(res){try{return shellComplete(await res.clone().text())}catch(_){return false}}
 const OFFLINE_HTML='<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>离线</title><body style="font-family:-apple-system,sans-serif;text-align:center;padding:40vh 24px 0;color:#555">您已离线，且没有缓存 APP；<br>请联网后重新打开 APP。</body>';
 
 /* ---------- 安装：把新版本完整缓存好；失败则放弃本次更新，旧版本继续可用 ---------- */
@@ -20,8 +24,8 @@ self.addEventListener('install',event=>{
 event.waitUntil((async()=>{
 try{
 const cache=await caches.open(CACHE);
-const res=await fetch('./index.html',{cache:'reload'});
-if(!res.ok)throw new Error('index.html 预缓存失败');
+const res=await fetch('./index.html?lfresh='+Date.now()+'-'+Math.random(),{cache:'no-store'});
+if(!res.ok||!(await validShell(res)))throw new Error('index.html 预缓存不完整，放弃本次更新');
 await cache.put('./index.html',res.clone());
 await cache.put('./',res);
 for(const f of CORE.slice(1).concat(ASSETS)){try{await cache.add(new Request(f,{cache:'reload'}))}catch(_){}}   // 单个资源失败不影响整体安装
@@ -29,7 +33,7 @@ for(const f of CORE.slice(1).concat(ASSETS)){try{await cache.add(new Request(f,{
 try{await caches.delete(CACHE)}catch(_){}
 throw err; // 安装失败 → 浏览器继续使用旧版 Service Worker，不影响现有使用
 }
-/* 不主动 skipWaiting：新版本等 APP 完全关闭后下次启动才接管，避免使用中途被换版本 */
+await self.skipWaiting(); /* 新版缓存就绪立即接管，页面收到通知后自动刷新一次（打字中延后） */
 })());
 });
 
@@ -38,7 +42,15 @@ self.addEventListener('activate',event=>{
 event.waitUntil((async()=>{
 const keys=await caches.keys();
 await Promise.all(keys.filter(k=>k.startsWith('l-companion-')&&!KEEP.includes(k)).map(k=>caches.delete(k)));
+/* 清掉舊版誤快取的 sw.js 版本檢查回應（v16 病因：ignoreSearch 匹配到舊 sw.js） */
+try{const rt=await caches.open(RUNTIME);const reqs=await rt.keys();
+await Promise.all(reqs.filter(r=>{try{const u=new URL(r.url);return u.pathname.endsWith('/sw.js')||u.searchParams.has('__vcheck')}catch(_){return false}}).map(r=>rt.delete(r)))}catch(_){}
 await self.clients.claim();
+const notify=async()=>{const cs=await self.clients.matchAll({type:'window',includeUncontrolled:true});
+cs.forEach(c=>c.postMessage({type:'SW_UPDATED',version:VERSION}))};
+await notify();
+await new Promise(r=>setTimeout(r,2500));
+await notify(); /* 再通知一次：舊頁面忙碌/正在重載時也不漏接 */
 })());
 });
 
@@ -56,6 +68,7 @@ if(req.method!=='GET')return;                       // POST（AI 请求等）一
 if(req.headers.has('range'))return;                 // 音视频分段请求交给浏览器
 const url=new URL(req.url);
 const sameOrigin=url.origin===self.location.origin;
+if(sameOrigin&&(url.pathname.endsWith('/sw.js')||url.searchParams.has('__vcheck')))return; /* 版本檢查直通網路，絕不攔截/快取 */
 if(!sameOrigin&&!FONT_HOSTS.includes(url.hostname))return;   // 其他跨域（含 AI 服务）不拦截
 if(sameOrigin&&NO_CACHE.test(url.pathname))return;           // 同源接口不缓存
 if(req.mode==='navigate'){event.respondWith(handleNavigate(event));return}
@@ -66,13 +79,27 @@ const isCore=url=>CORE.concat(ASSETS).some(f=>new URL(f,self.location).href===ur
 
 /* 打开页面：外壳优先读缓存，同时后台检查更新 */
 async function handleNavigate(event){
+const navUrl=new URL(event.request.url);
+if(navUrl.searchParams.has('lfresh')||navUrl.searchParams.has('xzboot')||navUrl.searchParams.has('v')){
+ try{const res=await fetch('./index.html?lfresh='+Date.now()+'-'+Math.random(),{cache:'no-store'});
+ if(res&&res.ok&&(await validShell(res))){const cache=await caches.open(CACHE);
+ await cache.put('./index.html',res.clone());await cache.put('./',res.clone());return res}}catch(_){}
+}
 const cached=(await caches.match('./index.html'))||(await caches.match('./'));
-if(cached){event.waitUntil(updateShell());return cached}
+if(cached&&(await validShell(cached))){event.waitUntil(updateShell());return cached}
+/* 无缓存 / 缓存已被截断污染：绕过 HTTP 缓存抓一份完整的并修复缓存 */
 try{
-const res=await fetch(event.request);
-if(res&&res.ok)event.waitUntil(updateShell());
-return res;
+const res=await fetch('./index.html?lfresh='+Date.now(),{cache:'no-store'});
+if(res&&res.ok&&(await validShell(res))){
+ const cache=await caches.open(CACHE);
+ await cache.put('./index.html',res.clone());await cache.put('./',res.clone());
+ return res;
+}
+if(cached)return cached;
+if(res&&res.ok)return res;
+throw new Error('shell fetch failed');
 }catch(_){
+if(cached)return cached;
 return new Response(OFFLINE_HTML,{status:200,headers:{'Content-Type':'text/html;charset=utf-8'}});
 }
 }
@@ -80,8 +107,9 @@ return new Response(OFFLINE_HTML,{status:200,headers:{'Content-Type':'text/html;
 /* 后台更新外壳；内容真的变了才通知页面「新版本已下载」 */
 async function updateShell(){
 try{
-const res=await fetch('./index.html',{cache:'no-store'});
-if(!res.ok||!(res.headers.get('content-type')||'').includes('text/html'))return;   // 防止把断网认证页等写进缓存
+const res=await fetch('./index.html?lfresh='+Date.now()+'-'+Math.random(),{cache:'no-store'});
+if(!res.ok||!(res.headers.get('content-type')||'').includes('text/html'))return;
+if(!(await validShell(res)))return;   // 截断文件不进缓存，旧版继续可用   // 防止把断网认证页等写进缓存
 const cache=await caches.open(CACHE);
 const oldRes=await cache.match('./index.html');
 const [nb,ob]=await Promise.all([res.clone().arrayBuffer(),oldRes?oldRes.arrayBuffer():Promise.resolve(null)]);
@@ -93,14 +121,14 @@ changed=(await h(nb))!==(await h(ob));
 if(!changed)return;
 await cache.put('./index.html',res.clone());
 await cache.put('./',res);
-const cs=await self.clients.matchAll({type:'window'});
+const cs=await self.clients.matchAll({type:'window',includeUncontrolled:true});
 cs.forEach(c=>c.postMessage({type:'SHELL_UPDATED',version:VERSION}));
 }catch(_){/* 网络不可用：保持现有缓存 */}
 }
 
 /* 其他资源：优先缓存，同时后台刷新（stale-while-revalidate） */
 async function handleAsset(event,req,sameOrigin){
-const cached=await caches.match(req)||(sameOrigin?await caches.match(req,{ignoreSearch:true}):undefined);   // 版本参数变化时仍可离线回退
+const cached=(await caches.match(req))||(sameOrigin&&/\.png$/i.test(new URL(req.url).pathname)?await caches.match(req,{ignoreSearch:true}):undefined);   // 仅立绘图片可忽略版本参数；sw.js/其他一律精確匹配，避免讀到舊版
 const fetching=fetch(req,{cache:'no-cache'}).then(async res=>{
 if(res&&(res.status===200||res.type==='opaque')){
 const name=sameOrigin&&isCore(req.url)?CACHE:RUNTIME;
@@ -123,3 +151,4 @@ const keys=await cache.keys();
 for(let i=0;i<keys.length-RUNTIME_MAX;i++)await cache.delete(keys[i]);
 }catch(_){}
 }
+

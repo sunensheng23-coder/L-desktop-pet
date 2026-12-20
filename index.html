@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hans">
 <head>
-<meta name="xz-version" content="20261220-1">
+<meta name="xz-version" content="20261220-2">
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
@@ -2975,6 +2975,83 @@ body{background:#eceef2}
 #xlmMini small{display:block;font-size:11px;opacity:.72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #xlmMini button{border:0;background:rgba(255,255,255,.14);color:#fff;width:36px;height:36px;border-radius:50%;font-size:14px;cursor:pointer;flex:none}
 </style>
+<style id="xz-phase2-css">
+/* ===== 葙载 Phase2：标题真居中 / 微信几何 / 自己发语音 / 锁手机·拉黑 ===== */
+.appbar,.moru-appbar,.wx-top,.pl-head,.kl-top,.mom-cp-head,.im-head{display:grid!important;grid-template-columns:1fr auto 1fr;align-items:center}
+.appbar>:first-child,.moru-appbar>:first-child,.wx-top>:first-child,.pl-head>:first-child,.kl-top>:first-child,.mom-cp-head>:first-child,.im-head>:first-child{justify-self:start}
+.appbar>:last-child,.moru-appbar>:last-child,.wx-top>:last-child,.pl-head>:last-child,.kl-top>:last-child,.mom-cp-head>:last-child,.im-head>:last-child{justify-self:end}
+.appbar>strong,.moru-appbar>strong,.wx-top-title,.pl-title,.kl-topmid,.mom-cp-title,.im-center-profile{justify-self:center;text-align:center;min-width:0}
+.appbar>strong,.moru-appbar>strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:56vw}
+.appbar button,.wx-top button,.pl-head button,.kl-top button{white-space:nowrap}
+#musicScreen .appbar{display:flex!important}
+.moru-head{display:flex!important}
+.moru-capsule{flex:0 1 auto!important;max-width:min(62vw,320px)!important;margin:0 auto;min-width:0}
+.moru-cap-meta{min-width:0}
+/* 微信：背景在不滚动的 screen 层 cover/no-repeat，消息层透明，避免平铺接缝 */
+#chatScreen{background-color:#ededed;background-image:var(--chatwall,none);background-size:cover;background-position:center;background-repeat:no-repeat}
+#chatScreen .chat-body{background-color:transparent!important;background-image:none!important;background-repeat:no-repeat!important}
+#chatScreen #messages{display:flex!important;flex-direction:column!important;width:100%!important;box-sizing:border-box!important;gap:14px}
+#chatScreen .chat-message{display:flex!important;flex-direction:row!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;justify-content:flex-start!important;margin-left:0!important;margin-right:0!important;flex:none!important;gap:8px;align-items:flex-start}
+#chatScreen .chat-message.mine{flex-direction:row-reverse!important;justify-content:flex-start!important}
+#chatScreen .chat-message>.av{flex:none!important;width:38px!important;height:38px!important;border-radius:6px;object-fit:cover;background:#ddd}
+#chatScreen .chat-message.mine>.av{margin-top:0!important;margin-left:0!important;margin-right:0!important}
+#chatScreen .chat-message:not(.mine)>.av{margin-top:17px!important;margin-left:0!important;margin-right:0!important}
+#chatScreen .chat-col{display:flex!important;flex-direction:column!important;width:fit-content!important;min-width:0!important;max-width:min(76vw,352px)}
+#chatScreen .chat-message:not(.mine) .chat-col{align-items:flex-start!important}
+#chatScreen .chat-message.mine .chat-col{align-items:flex-end!important}
+#chatScreen .chat-name{width:fit-content;max-width:100%;margin:0 2px 3px;color:#8a8a8a;font-size:11px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#chatScreen .chat-col>.chat-bubble{width:fit-content!important;min-width:0!important;max-width:min(74vw,340px)!important;flex:none!important}
+#chatScreen .chat-col>.chat-bubble:not(.voice-b){display:block!important}
+#chatScreen .chat-message:not(.mine) .chat-col>.chat-bubble{align-self:flex-start!important}
+#chatScreen .chat-message.mine .chat-col>.chat-bubble{align-self:flex-end!important}
+#chatScreen .chat-col>.chat-quote{width:fit-content!important;min-width:0!important;max-width:min(72vw,330px)!important;flex:none!important;box-sizing:border-box;margin-top:5px;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.06);color:#6f7380;font-size:12px;line-height:1.4;overflow-wrap:anywhere;cursor:pointer}
+#chatScreen .chat-message:not(.mine) .chat-col>.chat-quote{margin-left:0!important;margin-right:auto!important;align-self:flex-start!important}
+#chatScreen .chat-message.mine .chat-col>.chat-quote{margin-left:auto!important;margin-right:0!important;align-self:flex-end!important}
+/* 自己发语音 */
+#chatScreen .wx-voice-btn{width:34px;height:34px;padding:0;border:1.5px solid #333;border-radius:50%;background:transparent;color:#333;display:grid;place-items:center;flex:none}
+#chatScreen .wx-voice-btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
+#chatScreen .chat-compose button.wx-hold-btn{flex:1 1 auto;width:auto;min-width:0;white-space:nowrap;height:40px;border:0;border-radius:6px;background:#fff;color:#111;font-size:15px;font-weight:600;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:none}
+#chatScreen .chat-compose.recording .wx-hold-btn{background:#d9d9d9}
+#igChatScreen .ig-rec-bar{display:none;flex:1;min-width:0;align-items:center;gap:8px;padding:0 4px;font-size:14px;color:#111}
+#igChatScreen .chat-compose.recording .ig-rec-bar{display:flex}
+#igChatScreen .chat-compose.recording #igInput,#igChatScreen .chat-compose.recording .ig-icbtn:not(.ig-mic),#igChatScreen .chat-compose.recording .ig-cam{display:none}
+#igChatScreen .ig-rec-dot{width:9px;height:9px;border-radius:50%;background:#e5484d;flex:none}
+#igChatScreen .ig-rec-hint{color:#8a8e99;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 锁手机 / 拉黑 */
+.xz-lock-ov{position:fixed;inset:0;z-index:900;background:#fdfdfd;display:flex;align-items:center;justify-content:center;padding:24px}
+.xz-lock-card{text-align:center;max-width:300px;width:100%}
+.xz-lock-av{width:64px;height:64px;border-radius:50%;object-fit:cover;background:#eee}
+.xz-lock-nm{margin-top:12px;font-size:14px;font-weight:600;color:#222;letter-spacing:.02em}
+.xz-lock-tx{margin-top:6px;font-size:12px;color:#9ca3af}
+.xz-lock-btn{display:block;margin:28px auto 0;background:#222;color:#fff;border:0;border-radius:999px;padding:9px 26px;font-size:12px;cursor:pointer}
+.xz-lock-btn.plain{background:transparent;color:#9ca3af;margin-top:8px;padding:4px}
+.xz-ref-badge{flex:none;align-self:flex-start;margin-top:11px;width:18px;height:18px;border-radius:50%;background:#fa5151;color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;line-height:1}
+.chat-message.mine:has(>.xz-ref-badge)>.av{order:1}.chat-message.mine:has(>.xz-ref-badge)>*:nth-child(3){order:2}.chat-message.mine>.xz-ref-badge{order:3}
+.dm-row.me>.xz-ref-badge{order:3}.dm-row.me>*:nth-child(2){order:1}.dm-row.me>*:nth-child(3){order:2}
+.im-row.mine:has(>.xz-ref-badge),.ig-row.mine:has(>.xz-ref-badge){flex-direction:row;align-items:flex-start;justify-content:flex-end;gap:6px}
+.moru-row.mine>.xz-ref-badge{margin-right:6px;margin-top:10px}
+.th-post>.th-rail{order:1}.th-post>.xz-ref-badge{order:2;margin-top:14px}.th-post>.th-main{order:3}
+#thBody .chat-sys{margin:0;padding:10px 14px;line-height:1.5;border-bottom:1px solid #ededed;background:#fff;text-align:center}
+.chat-sys{line-height:1.5}
+.xz-row{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #f2f2f5;font-size:13px}
+.xz-row>.xz-lb{flex:1;min-width:0;font-size:13px;line-height:1.45;color:#333}
+.xz-numwrap{flex:none;display:flex;align-items:center;gap:5px}
+.settings-card .xz-num{width:76px!important;flex:none;margin:0!important;padding:7px 8px!important;border:1px solid #e4e7ee;border-radius:9px;font-size:13px;text-align:center;box-sizing:border-box}
+.xz-suf{color:#9a9ea8;font-size:12px}
+.xz-lab{font-size:13px;font-weight:600;margin:16px 0 6px}
+.xz-check{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid #f6f6f8;font-size:13px;cursor:pointer}
+.settings-card .xz-check input[type=checkbox]{width:17px!important;height:17px;margin:0!important;padding:0!important;flex:none;accent-color:#222}
+.settings-card .xz-text{width:100%;box-sizing:border-box;margin:0!important;padding:9px 10px!important;border:1px solid #e4e7ee;border-radius:9px;font-size:13px}
+.settings-card .xz-ta{width:100%;box-sizing:border-box;margin:0!important;padding:9px 10px!important;border:1px solid #e4e7ee;border-radius:9px;font-size:13px;min-height:56px!important;resize:vertical}
+.xz-blocked{color:#e5484d;font-size:11px;line-height:1.45}
+.xz-st-row{padding:10px 0;border-bottom:1px solid #f2f2f5}
+.xz-st-top{display:flex;align-items:center;gap:10px}
+.xz-st-name{flex:1;min-width:0;font-size:13px;color:#333;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xz-st-sub{margin-top:4px}
+.xz-ask-ov{position:fixed;inset:0;z-index:960;background:#000b;backdrop-filter:blur(8px);display:grid;place-items:center;padding:20px}
+.xz-ok{color:#9a9ea8;font-size:12px}
+.xz-req-btn{border:0;background:#222;color:#fff;border-radius:999px;padding:7px 14px;font-size:12px;cursor:pointer;flex:none}
+</style>
 </head>
 <body>
 <div id="xzSplash" class="xz-splash" role="dialog" aria-label="葙载">
@@ -3004,9 +3081,9 @@ window.__xzSplashPending=true;
 var dismissed=false;
 function setProgress(p){p=Math.min(100,Math.max(0,p));if(fill)fill.style.transform='scaleX('+(p/100)+')';if(fill2)fill2.style.transform='scaleX('+(p/100)+')';if(hint)hint.textContent='✦ Loading... '+Math.round(p)+'% ✦';}
 var t0=Date.now();
-var timer=setInterval(function(){var el=(Date.now()-t0)/1800;if(el>=1){setProgress(100);clearInterval(timer);}else setProgress(Math.round((1-Math.pow(1-el,2))*100));},50);
+var timer=setInterval(function(){if(window.__xzHintLock)return;var el=(Date.now()-t0)/1800;if(el>=1){setProgress(100);clearInterval(timer);}else setProgress(Math.round((1-Math.pow(1-el,2))*100));},50);
 setProgress(0);
-function dismiss(){if(dismissed)return;dismissed=true;window.__xzSplashPending=false;clearInterval(timer);setProgress(100);splash.classList.add('xz-fade');setTimeout(function(){splash.style.display='none';},520);}
+function dismiss(){if(window.__xzBootFailed){try{sessionStorage.removeItem('xz_boot_retry')}catch(e){}location.reload();return}if(dismissed)return;dismissed=true;window.__xzSplashPending=false;clearInterval(timer);setProgress(100);splash.classList.add('xz-fade');setTimeout(function(){splash.style.display='none';},520);}
 enterBtn.addEventListener('click',dismiss);splash.addEventListener('click',dismiss);
 if(enterBtn2)enterBtn2.addEventListener('click',dismiss);
 }catch(e){try{window.__xzSplashPending=false;var s=document.getElementById('xzSplash');if(s)s.style.display='none';}catch(_){}}})();
@@ -3067,7 +3144,7 @@ if(enterBtn2)enterBtn2.addEventListener('click',dismiss);
 <header class="appbar"><button id="wxBackList">‹ WeChat</button><strong id="chatTitle">L</strong><button id="chatSettingsOpen">⚙</button></header>
 <div class="app-body chat-body" id="chatBody"><div class="chat-date" id="chatDate"></div><div id="messages"></div></div>
 <div class="quote-bar hidden" id="quoteBar"><span id="quoteText"></span><button id="quoteCancel">✕</button></div>
-<div class="chat-compose"><input id="messageInput" placeholder=""><button class="emo" id="emojiBtn" title="表情包"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="M8 13.5c1 1.9 2.4 2.7 4 2.7s3-.8 4-2.7"/><circle class="f" cx="9" cy="9.7" r="1.1"/><circle class="f" cx="15" cy="9.7" r="1.1"/></svg></button><button class="plus" id="plusBtn">+</button><button id="messageSend" class="hidden">发送</button></div>
+<div class="chat-compose" id="wxCompose"><button class="wx-voice-btn" id="wxVoiceBtn" title="语音输入" aria-label="语音输入"><svg viewBox="0 0 24 24"><path d="M5 10v4M8.5 7.5v9M12 5v14M15.5 7.5v9M19 10v4"/></svg></button><input id="messageInput" placeholder="发送消息..."><button class="wx-hold-btn hidden" id="wxHoldBtn" type="button">按住 说话</button><button class="emo" id="emojiBtn" title="表情包"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="M8 13.5c1 1.9 2.4 2.7 4 2.7s3-.8 4-2.7"/><circle class="f" cx="9" cy="9.7" r="1.1"/><circle class="f" cx="15" cy="9.7" r="1.1"/></svg></button><button class="plus" id="plusBtn">+</button><button id="messageSend" class="hidden">发送</button></div>
 <div class="plus-menu hidden" id="plusMenu">
 <button data-act="photo"><span class="pi"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4.5 3.5 3 3-2.5 4.5 4"/></svg></span>图片 / 视频</button>
 <button data-act="camera"><span class="pi"><svg viewBox="0 0 24 24"><path d="M4 8h3.2l1.5-2.2h6.6L16.8 8H20a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.6"/></svg></span>拍摄</button>
@@ -3292,6 +3369,8 @@ if(enterBtn2)enterBtn2.addEventListener('click',dismiss);
 <button class="nav-row" data-sec="names"><span class="i">🏷</span>名字设置</button>
 <button class="nav-row" data-sec="moments"><span class="i">🌄</span>朋友圈设置</button>
 <button class="nav-row" data-sec="probs"><span class="i">🎲</span>机率设置</button>
+<button class="nav-row" data-sec="lockphone"><span class="i">🔐</span>锁手机</button>
+<button class="nav-row" data-sec="blockphone"><span class="i">🚫</span>拉黑</button>
 <button class="nav-row" data-sec="cards"><span class="i">🗂</span>字卡管理</button>
 <button class="nav-row" data-sec="voicelib"><span class="i">🎙</span>语音库</button>
 <button class="nav-row" data-sec="portraits"><span class="i">🖼</span>立绘库</button>
@@ -3651,27 +3730,55 @@ return true;
 };
 try{real=window.localStorage}catch(e){}
 function memShim(){var m=new Map();return{getItem:function(k){return m.has(k)?m.get(k):null},setItem:function(k,v){m.set(String(k),String(v))},removeItem:function(k){m.delete(k)},clear:function(){m.clear()},key:function(i){var a=Array.from(m.keys());return i<a.length?a[i]:null},get length(){return m.size}}}
-function start(shim){
-if(started)return;started=true;
-window.LSX=shim||real||memShim();
-function __runMain(src){var s=document.createElement('script');s.textContent=src;document.body.append(s)}
-function __recover(why){
-/* 本页副本里的主程序残缺 / 有语法错误：先在线重新抓一份完整的（绕过 Service Worker 与 HTTP 缓存）直接运行；抓不到再清缓存重载 */
-function giveUp(){window.__bootErr=why;if(!(window.__selfHeal&&window.__selfHeal(why))){if(window.__showFail)window.__showFail()}}
-try{
-fetch(location.pathname+(location.search?location.search+'&':'?')+'_r='+Date.now(),{cache:'reload'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(h){
-var tag='<scr'+'ipt type="text/plain" id="mainApp">',a=h.indexOf(tag),b=a<0?-1:h.indexOf('</'+'script>',a);
-var src=(a>=0&&b>a)?h.slice(a+tag.length,b):'';
-if(src.indexOf('window.__appReady=1')<0)throw 0;
-new Function(src);
-window.__bootErr=null;__runMain(src);
-}).catch(giveUp);
-}catch(e){giveUp()}
+/* 开屏完整性：等 mainApp 尾部标记到齐才启动（下载未完不误报「文件不完整」）；
+ * 真截断/停滞才走有上限的自动 cache-bust 重新读取（<=3），绝不清网站数据。 */
+var XZ_MAIN_EXPECT=960000,XZ_BOOT_MAX=3,bootWaitT0=Date.now(),pendingShim,hasPending=false;
+function xzHint(t){window.__xzHintLock=1;try{var h=document.getElementById('xzLoadHint');if(h)h.textContent=t}catch(_){}}
+function xzRetryCount(){try{return Number(sessionStorage.getItem('xz_boot_retry')||0)||0}catch(_){return 0}}
+function xzBootRecover(reason){
+var n=xzRetryCount();window.__bootErr=reason;window.__xzBootFailed=1;
+if(n<XZ_BOOT_MAX&&/^https?:$/.test(location.protocol)){
+try{sessionStorage.setItem('xz_boot_retry',String(n+1))}catch(_){}
+xzHint('文件没读完整，正在自动重新读取（'+(n+1)+'/'+XZ_BOOT_MAX+'）…');
+var url=location.pathname+'?xzboot='+(n+1)+'&lfresh='+Date.now()+'-'+Math.floor(Math.random()*1e9)+(location.hash||'');
+window.__xzBootRetryUrl=url;
+setTimeout(function(){try{location.replace(url)}catch(_){try{location.reload()}catch(__){}}},900+n*700);
+return true;
 }
-try{var src=document.getElementById('mainApp').textContent;if(src.indexOf('window.__appReady=1')<0){__recover('文件不完整：只读到'+Math.round(src.length/1024)+'KB')}else{var synErr=null;try{new Function(src)}catch(e){synErr=e}if(synErr){__recover('语法错误：'+String(synErr.message||synErr))}else{__runMain(src)}}}catch(e){window.__bootErr=String(e&&e.message||e)}
+xzHint('文件没读完整，点这里重新读取');
+if(window.__showFail)window.__showFail();
+return false;
+}
+function xzMainSrc(){var el=document.getElementById('mainApp');return el?el.textContent:''}
+function xzMainComplete(src){return src.indexOf('window.__appReady=1')>=0&&/XZ_MAIN_END_\d{8}/.test(src)}
+function start(shim){
+if(started)return;
+var src=xzMainSrc();
+if(!xzMainComplete(src)){
+pendingShim=shim;hasPending=true;
+var kb=Math.round(src.length/1024);
+xzHint('✦ Loading... 正在读取 '+kb+'KB ✦');
+try{var f=document.getElementById('xzBarFill');if(f)f.style.transform='scaleX('+Math.min(.95,src.length/XZ_MAIN_EXPECT)+')'}catch(_){}
+var parsed=document.readyState!=='loading';
+var stalled=Date.now()-bootWaitT0>90000;
+if(parsed||stalled){
+started=true;window.LSX=shim||real||memShim();
+xzBootRecover('文件不完整：只读到'+kb+'KB');
+return;
+}
+setTimeout(function(){if(hasPending){var p=pendingShim;pendingShim=null;hasPending=false;start(p)}},150);
+return;
+}
+started=true;window.LSX=shim||real||memShim();
+try{var synErr=null;try{new Function(src)}catch(e){synErr=e}
+if(synErr){xzBootRecover('语法错误：'+String(synErr.message||synErr))}
+else{var sc=document.createElement('script');sc.textContent=src;document.body.append(sc);
+if(window.__appReady){window.__xzHintLock=0;window.__xzBootFailed=0;try{sessionStorage.removeItem('xz_boot_retry')}catch(_){}}
+else setTimeout(function(){if(!window.__appReady)xzBootRecover(window.__bootErr||'启动未完成')},3000);
+}}catch(e){xzBootRecover(String(e&&e.message||e))}
 var l=document.getElementById('lockScreen');if(l&&window.__appReady)l.classList.remove('booting');
 }
-window.addEventListener('error',function(e){if(!window.__bootErr)window.__bootErr=(e.message||'error')+(window.__s?' @L'+window.__s:'');if(!window.__appReady&&window.__showFail)window.__showFail()});
+window.__xzBoot={complete:xzMainComplete,recover:xzBootRecover,retryCount:xzRetryCount};window.addEventListener('error',function(e){if(!window.__bootErr)window.__bootErr=(e.message||'error')+(window.__s?' @L'+window.__s:'');if(!window.__appReady&&window.__showFail)window.__showFail()});
 (function(){
 var l=document.getElementById('lockScreen'),h=document.getElementById('unlockHint'),e=document.getElementById('lockTime');
 try{var d=new Date();if(e)e.textContent=d.getHours()+':'+(d.getMinutes()<10?'0':'')+d.getMinutes()}catch(x){}
@@ -3742,8 +3849,8 @@ window.addEventListener('pagehide',fl);
 window.__s=2;const $=id=>document.getElementById(id);
 window.__s=3;const ls=k=>{try{return LSX.getItem(k)}catch{return null}};
 window.__s=4;const lsSet=(k,v)=>{try{LSX.setItem(k,v);return true}catch{return false}};
-window.__s=5;const DEFAULT_API='https://ncm-api.vercel.app';
-window.__s=5.1;const FALLBACK_APIS=['https://ncm-api.vercel.app','https://netease-cloud-music-api.vercel.app','https://api-netease.vercel.app','https://ncm-api-enhanced.vercel.app'];
+window.__s=5;const DEFAULT_API='https://zm.wwoyun.cn';
+window.__s=5.1;const FALLBACK_APIS=['https://zm.wwoyun.cn','https://wyyapi.9ll.uk','https://ncm-api.vercel.app','https://netease-cloud-music-api.vercel.app','https://api-netease.vercel.app','https://ncm-api-enhanced.vercel.app'];/* 非 Vercel 优先（vercel.app 常超时）：zm.wwoyun.cn、wyyapi.9ll.uk，其后 Vercel 备援 */
 const OLD_APIS=['https://api-enhanced.vercel.app','https://netease-cloud-music-api-six.vercel.app'];
 window.__s=6;const DEF_AV='./avatar.png?v=9';
 window.__s=7;const DEF_CALL='./cute.png?v=9';
@@ -5047,12 +5154,12 @@ const d=document.createElement('div');d.className='chat-sys';d.dataset.id=x.id;d
 }
 const row=document.createElement('div');
 row.className='chat-message'+(x.m?' mine':'');
-row.dataset.id=x.id;
+row.dataset.id=x.id;xzRefBadge(row,x);
 const av=document.createElement('img');
 av.className='av';av.dataset.side=x.m?'me':'pet';av.alt=x.m?'我':'L';
 setImg(av,x.m?meAv():petAv());
 
-const colWrap=document.createElement('div');
+const colWrap=document.createElement('div');colWrap.className='chat-col';
 let body;
 if(x.k==='rp'||x.k==='tf'||x.k==='tfr'){try{body=moneyCard(x)}catch(err){body=document.createElement('div');body.className='chat-bubble';body.textContent='[转账/红包显示异常]'}}else if(x.k==='logi'){body=logiCard(x)}else if(x.k==='tg'){body=tgCard(x)}else if(x.k==='mu'){body=muCard(x)}else if(x.k==='cg'){
 body=document.createElement('div');body.className='chat-cg';
@@ -5079,20 +5186,15 @@ body.append(f,s);
 }else{
 const t=document.createElement('div');t.textContent=x.t;body.append(t);
 }
-if(x.q){
-const q=document.createElement('div');q.className='chat-quote';
-q.textContent=(x.q.w==='me'?'我':'L')+'：'+x.q.t;body.append(q);
-qBind(q,x.q,LOG,v=>v.m,preview,id=>document.querySelector('#messages .chat-message[data-id="'+id+'"]'));
 }
-}
+if(!x.m)colWrap.append(mel('div','chat-name',wechatName()));
 colWrap.append(body);
-if((x.k==='s'||x.k==='img'||x.k==='vid')&&x.q){
-colWrap.style.cssText='display:flex;flex-direction:column;align-items:'+(x.m?'flex-end':'flex-start');
-const sq=document.createElement('div');sq.className='chat-quote q-stk';
-sq.textContent=(x.q.w==='me'?'我':'L')+'：'+x.q.t;colWrap.append(sq);
+if(x.q){
+const sq=document.createElement('div');sq.className='chat-quote'+((x.k==='s'||x.k==='img'||x.k==='vid')?' q-stk':'');
+sq.textContent=(x.q.w==='me'?'我':wechatName())+'：'+x.q.t;colWrap.append(sq);
 qBind(sq,x.q,LOG,v=>v.m,preview,id=>document.querySelector('#messages .chat-message[data-id="'+id+'"]'));
 }
-if(x.m)colWrap.append(rdTag(x));
+if(x.m&&!x.refused)colWrap.append(rdTag(x));
 if(p.showMin&&x.ts){
 const tm=mel('div','chat-msg-time',fmtClockOnly(x.ts));
 colWrap.append(tm);
@@ -6187,7 +6289,7 @@ try{pending[k]?LSX.setItem(k,pending[k]):LSX.removeItem(k)}catch{fail=true}
 pending={};
 try{
 const api=$('apiSetting').value.trim().replace(/\/+$/,'');
-(api&&api!==DEFAULT_API&&FALLBACK_APIS.indexOf(api)<0)?LSX.setItem('l_netease_api',api):LSX.removeItem('l_netease_api');if(FALLBACK_APIS.indexOf(api)>=0){apiIdx=FALLBACK_APIS.indexOf(api);lsSet('l_netease_api_idx',String(apiIdx))}
+(api&&api!==DEFAULT_API&&FALLBACK_APIS.indexOf(api)<0)?LSX.setItem('l_netease_api',api):LSX.removeItem('l_netease_api');LSX.removeItem('l_netease_api_good');if(FALLBACK_APIS.indexOf(api)>=0){apiIdx=FALLBACK_APIS.indexOf(api);lsSet('l_netease_api_idx2',String(apiIdx));lsSet('l_netease_api_good',api)}
 let a=Math.max(0,Math.min(3600,Number($('replyMin').value)||0));
 let b=Math.max(0,Math.min(3600,Number($('replyMax').value)||0));
 if(a>b)[a,b]=[b,a];
@@ -6242,9 +6344,12 @@ try{window.addEventListener('pagehide',stopListen);
 try{$('distanceRandom').onclick=()=>{$('distanceValue').textContent=(0.5+Math.random()*9.4).toFixed(1)};
 }catch(__e){__rep(__e,2037)}
 
-let apiIdx=(()=>{try{const n=parseInt(ls('l_netease_api_idx')||'0',10);return isNaN(n)?0:((n%FALLBACK_APIS.length)+FALLBACK_APIS.length)%FALLBACK_APIS.length}catch(e){return 0}})();
+let apiIdx=(()=>{try{const n=parseInt(ls('l_netease_api_idx2')||'0',10);return isNaN(n)?0:((n%FALLBACK_APIS.length)+FALLBACK_APIS.length)%FALLBACK_APIS.length}catch(e){return 0}})();
+function apiCustom(){return (ls('l_netease_api')||'').trim().replace(/\/+$/,'')}
 function apiBase(){
-const stored=(ls('l_netease_api')||'').trim().replace(/\/+$/,'');
+const good=(ls('l_netease_api_good')||'').trim().replace(/\/+$/,'');
+if(good)return good;
+const stored=apiCustom();
 if(stored&&OLD_APIS.indexOf(stored)<0)return stored;
 const inp=$('apiSetting');const iv=inp?inp.value.trim().replace(/\/+$/,''):'';
 if(iv&&iv!==DEFAULT_API&&FALLBACK_APIS.indexOf(iv)<0)return iv;
@@ -6264,14 +6369,14 @@ return await r.json();
 }
 async function api(path,auth=false){
 const first=apiBase();
-const tries=[first].concat(FALLBACK_APIS.filter(u=>u!==first));
+const tries=[...new Set([first,apiCustom()].filter(Boolean).concat(FALLBACK_APIS))];
 const errs=[];
 for(const base of tries){
 try{
 const d=await apiOnce(base,path,auth);
+lsSet('l_netease_api_good',base);
+if(FALLBACK_APIS.indexOf(base)>=0){apiIdx=FALLBACK_APIS.indexOf(base);lsSet('l_netease_api_idx2',String(apiIdx))}
 if(base!==first){
-apiIdx=FALLBACK_APIS.indexOf(base);lsSet('l_netease_api_idx',String(apiIdx));LSX.removeItem('l_netease_api');
-const inp=$('apiSetting');if(inp)inp.value='';
 try{toast('原接口不可用，已自动切换备用接口：'+apiHost(base))}catch(e){}
 }
 try{window.__xlmApiOk&&window.__xlmApiOk(base)}catch(e){}
@@ -12056,7 +12161,8 @@ dmWrap.append(head);
 const th=mel('div','wb-dm-thread');
 if(!thread.length)th.append(mel('div','empty-tip','还没有私信消息，发一条试试吧'));
 thread.forEach(m=>{
-const r=mel('div','dm-row'+(m.from==='me'?' me':''));r.dataset.id=m.id;
+if(m.k==='sys'){th.append(mel('div','chat-sys',m.t));return}
+const r=mel('div','dm-row'+(m.from==='me'?' me':''));r.dataset.id=m.id;xzRefBadge(r,m);
 const av=mel('img');av.src=m.from==='me'?wbAv('me'):partnerAv;
 let body;
 if(m.k==='s'){
@@ -12073,7 +12179,7 @@ body=sw;
 body=mel('div','dm-bub',m.t);
 if(m.q){const qe=mel('div','im-quote',(m.q.w==='me'?userName():partnerName)+'：'+m.q.t);body.append(qe);qBind(qe,m.q,thread,v=>v.from==='me',v=>v.k==='s'?'[表情包]':String(v.t).slice(0,40),id=>th.querySelector('.dm-row[data-id="'+id+'"]'))}
 }
-if(m.from==='me'){const col=mel('div','dm-col');col.append(body,rdTag(m));r.append(av,col)}else r.append(av,body);th.append(r);
+if(m.from==='me'){const col=mel('div','dm-col');col.append(body);if(!m.refused)col.append(rdTag(m));r.append(av,col)}else r.append(av,body);th.append(r);
 });
 let lp=null;
 const st0=e=>{const el=e.target.closest('.dm-bub,.im-sticker');if(!el)return;const row=el.closest('.dm-row');const pt=e.touches?e.touches[0]:e;lp={x:pt.clientX,y:pt.clientY,t:setTimeout(()=>{lp=null;wbDmMenu(thread,row.dataset.id,el,isCo)},450)}};
@@ -12089,6 +12195,7 @@ const gr=mel('div','sticker-grid');
 const l=getStickers();
 if(!l.length)gr.append(mel('div','empty-tip','还没有表情包，请在微信「我 → 表情」导入'));
 l.forEach(x=>{const d=mel('div','st');const im=mel('img');im.src=x.src;d.append(im);d.onclick=()=>{
+if(contactId==='pet'&&window.__xz&&__xz.isBlocked('weibo')){wbDmStkOn=false;__xz.refuse('weibo','[表情包]');return}
 thread.push({id:uid(),from:'me',k:'s',sid:x.id,t:'',q:wbDmQuote,rd:0,ts:Date.now()});
 wbDmQuote=null;wbDmStkOn=false;saveWbDms();renderWeibo();wbDmReply(thread,isCo);
 };gr.append(d)});
@@ -12104,6 +12211,7 @@ const inp=mel('input');inp.id='wbDmInput';inp.placeholder='发私信给 '+partne
 const sendB=btn('发送',()=>{
 const txt=inp.value.trim();
 if(!txt)return;
+if(window.__xzWbSend&&window.__xzWbSend(contactId,txt,inp)){wbDmQuote=null;return}
 thread.push({id:uid(),from:'me',k:'t',t:txt,q:wbDmQuote,rd:0,ts:Date.now()});
 wbDmQuote=null;inp.value='';
 saveWbDms();renderWeibo();
@@ -13897,7 +14005,7 @@ IM.forEach(x=>{
 const d=dayStr(x.ts||Date.now());
 if(d!==prevDay){prevDay=d;b.append(mel('div','im-time',d))}
 const r=mel('div','im-row'+(x.m?' mine':''));
-r.dataset.id=x.id;
+r.dataset.id=x.id;xzRefBadge(r,x);
 if(x.k==='s'){
 const st=stickerById(x.sid);
 let sb;
@@ -13917,7 +14025,7 @@ qBind(q,x.q,IM,v=>v.m,v=>v.k==='s'?'[表情包]':String(v.t||'').slice(0,40),id=
 }
 r.append(bub);
 }
-if(x.m)r.append(rdTag(x));
+if(x.m&&!x.refused)r.append(rdTag(x));
 b.append(r);
 });
 scrollElToBottom(b);
@@ -13926,11 +14034,11 @@ try{RENDER.imsgScreen=renderIm;
 }catch(__e){__rep(__e,8828)}
 
 function addImMsg(m,text,extra={}){
-const item={id:uid(),m,k:extra.k||'t',t:text||'',sid:extra.sid,q:extra.q||null,ts:Date.now()};
-if(m)item.rd=0;else rdAll(()=>IM,v=>v.m,saveIm);
+const item={id:uid(),m,k:extra.k||'t',t:text||'',sid:extra.sid,q:extra.q||null,refused:extra.refused||undefined,ts:Date.now()};
+if(m&&item.k!=='sys')item.rd=0;else rdAll(()=>IM,v=>v.m,saveIm);
 IM.push(item);saveIm();
 renderIm();
-if(m)rdSchedule(()=>IM,v=>v.m,item.id,saveIm);
+if(m&&!item.refused&&item.k!=='sys')rdSchedule(()=>IM,v=>v.m,item.id,saveIm);
 if(!m&&(activeScreen!=='imsgScreen'||document.hidden)){
 unreadAdd('l_im_unread');badges();
 inNotice({app:'信息',ic:'💬',name:petName(),av:imPetAv(),text:item.k==='s'?'[表情包]':item.t,go:()=>setScreen('imsgScreen')});
@@ -14156,7 +14264,7 @@ b.append(gh);
 }
 {
 const r=mel('div','moru-row'+(x.m?' mine':''));
-r.dataset.id=x.id;
+r.dataset.id=x.id;xzRefBadge(r,x);
 const col=mel('div','moru-col');
 if(x.k==='s'){
 const st=stickerById(x.sid);
@@ -14189,11 +14297,11 @@ scrollElToBottom(b);
 try{RENDER.moruChatScreen=renderMoru}catch(__e){__rep(__e,12101)}
 
 function addMoruMsg(m,text,extra={}){
-const item={id:uid(),m,k:extra.k||'t',t:extra.t||text||'',sid:extra.sid||null,q:extra.q||null,go:extra.go||null,petCard:!!extra.petCard,tid:extra.tid||null,u:extra.u||null,dur:extra.dur||0,vl:extra.vl||null,vt:extra.vt||'',ev:extra.ev||null,song:extra.song||null,sec:extra.sec||0,songs:extra.songs||0,abn:extra.abn||null,oid:extra.oid||null,ts:extra.ts||Date.now()};
-if(m)item.rd=0;else rdAll(()=>MORU,v=>v.m,saveMoru);
+const item={id:uid(),m,k:extra.k||'t',t:extra.t||text||'',sid:extra.sid||null,q:extra.q||null,go:extra.go||null,petCard:!!extra.petCard,tid:extra.tid||null,u:extra.u||null,dur:extra.dur||0,vl:extra.vl||null,vt:extra.vt||'',ev:extra.ev||null,song:extra.song||null,sec:extra.sec||0,songs:extra.songs||0,abn:extra.abn||null,oid:extra.oid||null,refused:extra.refused||undefined,ts:extra.ts||Date.now()};
+if(m&&item.k!=='sys')item.rd=0;else rdAll(()=>MORU,v=>v.m,saveMoru);
 MORU.push(item);saveMoru();
 renderMoru();
-if(m)rdSchedule(()=>MORU,v=>v.m,item.id,saveMoru);
+if(m&&!item.refused&&item.k!=='sys')rdSchedule(()=>MORU,v=>v.m,item.id,saveMoru);
 if(!m&&(activeScreen!=='moruChatScreen'||document.hidden)){
 unreadAdd('l_moru_unread');badges();
 inNotice({app:'moru',ic:'🫧',name:item.k==='sys'?'系统提示':petName(),av:item.k==='sys'?DEF_AV:moruPetAv(),text:item.k==='s'?'[表情包]':item.k==='v'?'[语音消息]':item.t,go:()=>setScreen('moruChatScreen')});
@@ -14478,7 +14586,7 @@ document.addEventListener('pointerup',()=>{if(__voiceDown)voicePressUp()});
 document.addEventListener('pointercancel',()=>{if(__voiceDown)voicePressCancel()});
 }
 try{voiceHold($('moruWaveBtn'),(u,d)=>{addMoruMsg(1,'',{k:'v',u,dur:d});moruScheduleReply()},'moru')}catch(__e){__rep(__e,12113)}
-try{voiceHold($('wxHoldBtn'),(u,d)=>{const qr=quoteRef;addMsg({m:1,k:'v',u,dur:d,q:qr});clearQuote();scheduleReply()},'wx')}catch(__e){__rep(__e,121131)}
+try{voiceHold($('wxHoldBtn'),(u,d)=>{if(xzIsBlocked('wechat')){xzRefuseSend('wechat','[语音]');return}const qr=quoteRef;addMsg({m:1,k:'v',u,dur:d,q:qr});clearQuote();scheduleReply()},'wx')}catch(__e){__rep(__e,121131)}
 
 /* ---------- 语音库：导入影片只取声音，L 随机发语音（微信/iMessage/moru/IG 共用） ---------- */
 let vlCache=new Map(),vlCacheReady=false;
@@ -16686,8 +16794,12 @@ const bar=mel('div','ig-bar');
 const inp=mel('input');inp.id='igInput';inp.placeholder='发送讯息…';
 inp.addEventListener('keydown',e=>{if(e.key==='Enter')igSend()});
 inp.addEventListener('input',()=>{const has=!!inp.value.trim();cp.classList.toggle('has-text',has);cp.classList.toggle('no-text',!has)});
-const mic=mel('button','ig-icbtn ig-mic');mic.innerHTML=IG_ICONS.mic;mic.title='语音讯息';
-mic.onclick=()=>toast('语音讯息暂未开放');
+const mic=mel('button','ig-icbtn ig-mic');mic.innerHTML=IG_ICONS.mic;mic.title='按住说话';
+voiceHold(mic,(u,d)=>{if(xzIsBlocked('instagram')){xzRefuseSend('instagram','[语音]');return}igAfterMine({id:uid(),m:1,k:'v',u,dur:d,ts:Date.now()})},'ig');
+const rec=mel('div','ig-rec-bar');rec.id='igRecBar';
+const rdot=mel('span','ig-rec-dot');const rtime=mel('span','ig-rec-time');rtime.id='igRecTime';rtime.textContent='0:00';
+const rhint=mel('span','ig-rec-hint');rhint.textContent='松开发送 · ↑ 上滑取消';
+rec.append(rdot,rtime,rhint);
 const pic=mel('button','ig-icbtn');pic.innerHTML=IG_ICONS.img;pic.title='图片';
 pic.onclick=()=>igSendImg();
 const stk=mel('button','ig-icbtn');stk.innerHTML=IG_ICONS.stk;stk.title='表情包';
@@ -16695,7 +16807,7 @@ stk.onclick=()=>{renderIgStk();sp.classList.toggle('hidden')};
 const plus=mel('button','ig-icbtn');plus.innerHTML=IG_ICONS.plus;plus.title='更多';
 plus.onclick=()=>igComposeSheet();
 const send=btn('↑',()=>igSend(),'ig-send');
-bar.append(cam,inp,mic,pic,stk,plus,send);
+bar.append(cam,inp,rec,mic,pic,stk,plus,send);
 cp.append(bar);
 const pb2=mel('div','ig-pinbar hidden');pb2.id='igPinBar';
 const dn=mel('button','ig-down hidden','↓');dn.id='igDown';
@@ -16806,13 +16918,14 @@ let last=0;
 IG.chat.forEach((x,ix)=>{
 if(x.ts-last>600000)bd.append(mel('div','im-time',fmtTime(x.ts)));
 last=x.ts;
-const r=mel('div','ig-row'+(x.m?' mine':''));r.dataset.id=x.id;
+if(x.k==='sys'){bd.append(mel('div','chat-sys',x.t));return}
+const r=mel('div','ig-row'+(x.m?' mine':''));r.dataset.id=x.id;xzRefBadge(r,x);
 const rxs=x.rx?[x.rx.me,x.rx.pet].filter(Boolean):[];
 const w=mel('div','ig-wrap'+(rxs.length?' hasrx':''));
 if(x.nr)w.append(mel('div','ig-nrlab',x.m?'你回覆了 '+igName('pet')+' 的便利贴':igName('pet')+' 回覆了你的便利贴'));
 if(x.q){
 if(!x.nr)w.append(mel('div','ig-qlab'+(x.m?' mine':''),x.m?'你已回覆':'回覆了你的讯息'));
-const qb=mel('div','ig-qb',x.q.t);
+const qb=mel('div','ig-qb '+(((x.q.w||(x.m?'pet':'me'))==='me')?'ig-qb-me':'ig-qb-pet'),x.q.t);
 qBind(qb,x.q,IG.chat,v=>v.m,v=>v.k==='s'?'[表情包]':v.k==='img'?'[图片]':String(v.t||'[限时动态]').slice(0,40),id=>$('igCBody').querySelector('.ig-row[data-id="'+id+'"]'));
 w.append(qb);
 }
@@ -16833,7 +16946,7 @@ if(rxs.length){const rx=mel('div','ig-rx',rxs.join(''));rx.onclick=e=>{e.stopPro
 if(!x.m){
 const av=mel('img','ig-cav');av.src=igAv('pet');r.append(av);
 }
-r.append(w);if(x.m)r.append(rdTag(x));bd.append(r);
+r.append(w);if(x.m&&!x.refused)r.append(rdTag(x));bd.append(r);
 });
 renderIgPin();
 scrollElToBottom(bd);
@@ -17067,7 +17180,7 @@ more.onclick=()=>{const h0=bd.scrollHeight,t0=bd.scrollTop;thShow+=60;renderThre
 bd.append(more);
 }
 TH.slice(-thShow).forEach(x=>{
-const post=mel('article','th-post');post.dataset.id=x.id;
+if(x.k==='sys'){bd.append(mel('div','chat-sys',x.t));return} const post=mel('article','th-post');post.dataset.id=x.id;xzRefBadge(post,x);
 const rail=mel('div','th-rail');
 rail.append(thAvatarEl(x.m?'me':'pet'),mel('div','th-line'));
 const main=mel('div','th-main');
@@ -17734,9 +17847,11 @@ var BUB_APPS={
 wx:{n:'微信',ic:'💬',me:'.chat-message.mine .chat-bubble',him:'.chat-message:not(.mine) .chat-bubble'},
 im:{n:'iMessage',ic:'✉️',me:'.im-row.mine .im-b,.im-preview-row.mine .im-preview-bub',him:'.im-row:not(.mine) .im-b,.im-preview-row:not(.mine) .im-preview-bub'},
 wb:{n:'微博 · 私信',ic:'◉',me:'.dm-row.me .dm-bub',him:'.dm-row:not(.me) .dm-bub'},
-ig:{n:'Instagram',ic:'◎',me:'.ig-row.mine .ig-b',him:'.ig-row:not(.mine) .ig-b'}
+ig:{n:'Instagram',ic:'◎',me:'.ig-row.mine .ig-b,.ig-row .ig-qb.ig-qb-me',him:'.ig-row:not(.mine) .ig-b,.ig-row .ig-qb.ig-qb-pet'},
+moru:{n:'moru',g:'🫧',me:'.moru-row.mine .moru-b:not(.moru-quote-b),.moru-row .moru-quote-b.moru-q-me',him:'.moru-row:not(.mine) .moru-b:not(.moru-quote-b),.moru-row .moru-quote-b.moru-q-pet'}
 };
 var BUB_DRAFT=null,bubView='',bubTab='preset';
+let bubFromMoru=false;
 function bubKey(a){return 'l_bub_'+a}
 function bubSaved(a){const v=J(bubKey(a),null);return {on:!!(v&&v.on),css:(v&&typeof v.css==='string')?v.css:''}}
 function bubSet(a,patch){S(bubKey(a),Object.assign(bubSaved(a),patch))}
@@ -17744,29 +17859,77 @@ function bubEff(a){const s=bubSaved(a);if(BUB_DRAFT===a)return {on:true,css:s.cs
 function bubOn(a){try{return bubEff(a).on}catch(e){return false}}
 function bubStrip(s){return String(s||'').replace(/\/\*[\s\S]*?\*\//g,'').replace(/<\/?style[^>]*>/gi,'')}
 function bubSplit(s,ch){const out=[];let d=0,q='',cur='';for(let i=0;i<s.length;i++){const c=s[i];if(q){cur+=c;if(c==='\\'){cur+=s[++i]||''}else if(c===q)q='';continue}if(c==='"'||c==="'"){q=c;cur+=c;continue}if(c==='('||c==='[')d++;else if(c===')'||c===']')d--;if(c===ch&&d<=0){out.push(cur);cur='';continue}cur+=c}out.push(cur);return out}
-var BUB_AL_ME=new Set(['me','mine','self','sent','outgoing','message-sent','msg-sent','message-me','msg-me','message-mine','msg-mine','bubble-me','bubble-sent','bubble-mine','bubble-self','bubble-right','msg-right','message-right','my-message','my-msg','my-bubble','from-me','from-self','sent-message','sent-msg','sent-bubble','me-bubble','user','user-message','user-msg','user-bubble','chat-sent','chat-me','chat-bubble-sent','chat-bubble-me','chat-bubble-right','right','is-me','is-mine','is-sent','is-self','own','own-message','outgoing-message','outgoing-msg']);
-var BUB_AL_HIM=new Set(['him','her','other','others','theirs','their','them','received','incoming','message-received','msg-received','message-other','msg-other','message-him','msg-him','message-them','msg-them','message-friend','bubble-him','bubble-her','bubble-received','bubble-other','bubble-theirs','bubble-left','msg-left','message-left','their-message','their-msg','their-bubble','other-message','other-msg','other-bubble','from-other','from-them','from-him','from-her','received-message','received-msg','received-bubble','him-bubble','friend','friend-message','bot','bot-message','assistant','assistant-message','ai','ai-message','chat-received','chat-other','chat-him','chat-bubble-received','chat-bubble-other','chat-bubble-left','left','is-other','is-them','is-received','is-him','incoming-message','incoming-msg']);
-var BUB_AL_ALL=new Set(['all','message','messages','msg','bubble','bubbles','message-bubble','msg-bubble','chat-bubble-all','bubble-all','message-item','msg-item','message-row','msg-row','chat-item','chat-row','chat-msg','chat-message-bubble','bubble-wrap','bubble-inner','bubble-body','bubble-container','message-container','message-wrapper','msg-wrapper','message-box','msg-box','message-content-wrapper']);
+var BUB_AL_ME=new Set(['me','mine','self','sent','outgoing','message-sent','msg-sent','message-me','msg-me','message-mine','msg-mine','bubble-me','bubble-sent','bubble-mine','bubble-self','bubble-right','msg-right','message-right','my-message','my-msg','my-bubble','from-me','from-self','sent-message','sent-msg','sent-bubble','me-bubble','user','user-message','user-msg','user-bubble','chat-sent','chat-me','chat-bubble-sent','chat-bubble-me','chat-bubble-right','right','is-me','is-mine','is-sent','is-self','own','own-message','outgoing-message','outgoing-msg','msg-out','message-out','msg-outgoing','message-outgoing','bubble-out','right-bubble','msg-send','message-send']);
+var BUB_AL_HIM=new Set(['him','her','other','others','theirs','their','them','received','incoming','message-received','msg-received','message-other','msg-other','message-him','msg-him','message-them','msg-them','message-friend','bubble-him','bubble-her','bubble-received','bubble-other','bubble-theirs','bubble-left','msg-left','message-left','their-message','their-msg','their-bubble','other-message','other-msg','other-bubble','from-other','from-them','from-him','from-her','received-message','received-msg','received-bubble','him-bubble','friend','friend-message','bot','bot-message','assistant','assistant-message','ai','ai-message','chat-received','chat-other','chat-him','chat-bubble-received','chat-bubble-other','chat-bubble-left','left','is-other','is-them','is-received','is-him','incoming-message','incoming-msg','msg-in','message-in','msg-incoming','message-incoming','bubble-in','bubble-incoming','left-bubble']);
+var BUB_AL_ALL=new Set(['all','message','messages','msg','bubble','bubbles','message-bubble','msg-bubble','chat-bubble-all','bubble-all','message-item','msg-item','message-row','msg-row','chat-item','chat-row','chat-msg','chat-message-bubble','bubble-wrap','bubble-inner','bubble-body','bubble-container','message-container','message-wrapper','msg-wrapper','message-box','msg-box','message-content-wrapper','chat-bubble','chat-msg-bubble']);
 var BUB_AL_TXT=new Set(['message-text','msg-text','bubble-text','text','message-content','msg-content','bubble-content','content','message-body','msg-body','message-inner','msg-inner','message-p','msg-p','chat-text','chat-content','txt','bubble-txt','inner','body']);
 function bubSel(s,A){
 s=s.trim();if(!s)return '';
 try{
 var nat=(A.me+','+A.him).match(/\.[\w-]+/g)||[];
 var hasNative=nat.some(function(c){c=c.slice(1).toLowerCase();return !BUB_AL_ME.has(c)&&!BUB_AL_HIM.has(c)&&!BUB_AL_ALL.has(c)&&!BUB_AL_TXT.has(c)&&new RegExp('\\.'+c.replace(/[-]/g,'\\-')+'(?![\\w-])').test(s)});
-if(!hasNative){
-s=s.replace(/(?:\.[A-Za-z_][\w-]*)+/g,function(m,off,whole){
-var lc=m.slice(1).split('.').map(function(x){return x.toLowerCase()});
-var isTxt=lc.length&&lc.every(function(x){return BUB_AL_TXT.has(x)});
-if(isTxt&&off>0&&/[\s>+~]/.test(whole.charAt(off-1)))return '*';
-var ok=lc.every(function(x){return BUB_AL_ALL.has(x)||BUB_AL_ME.has(x)||BUB_AL_HIM.has(x)});
-if(!ok)return m;
-var me=lc.some(function(x){return BUB_AL_ME.has(x)}),him=lc.some(function(x){return BUB_AL_HIM.has(x)});
-if(me&&him)return m;
-return me?':is('+A.me+')':him?':is('+A.him+')':':is('+A.me+','+A.him+')';
-});
+if(hasNative)return s;
+/* gallery 寫法常是「祖先方向類 + 後代氣泡類」（.msg-in .bubble、.message-left .msg-bubble），
+ * 要折疊成一個原生氣泡，方向取鏈上標明的 me/him；逐段映射會變成氣泡裡再找氣泡，永遠匹配不到。 */
+var toks=[],cur='',d=0,q='';
+function pushComb(c){if(cur.trim())toks.push({t:'c',v:cur.trim()});cur='';toks.push({t:'k',v:c})}
+for(var i=0;i<s.length;i++){var ch=s[i];
+if(q){cur+=ch;if(ch==='\\'){cur+=s[++i]||''}else if(ch===q)q='';continue}
+if(ch==='"'||ch==="'"){q=ch;cur+=ch;continue}
+if(ch==='('||ch==='['){d++;cur+=ch;continue}
+if(ch===')'||ch===']'){d--;cur+=ch;continue}
+if(d<=0&&(ch==='>'||ch==='+'||ch==='~')){pushComb(ch);continue}
+if(d<=0&&/\s/.test(ch)){if(cur.trim()){toks.push({t:'c',v:cur.trim()});cur='';toks.push({t:'k',v:' '})}continue}
+cur+=ch}
+if(cur.trim())toks.push({t:'c',v:cur.trim()});
+/* 連續空白/組合符去重：保留最後一個非空白組合符 */
+var clean=[];toks.forEach(function(tk){if(tk.t==='k'&&clean.length&&clean[clean.length-1].t==='k'){if(tk.v!==' ')clean[clean.length-1]=tk;return}clean.push(tk)});
+while(clean.length&&clean[0].t==='k')clean.shift();
+while(clean.length&&clean[clean.length-1].t==='k')clean.pop();
+function classify(comp){
+var rest=comp.replace(/^(\*|[A-Za-z][\w-]*)/,'');
+var classes=[],suffix='',ok=true;
+while(rest){
+var m;
+if(m=rest.match(/^\.([A-Za-z_][\w-]*)/)){classes.push(m[1].toLowerCase());rest=rest.slice(m[0].length)}
+else if(m=rest.match(/^(::?[A-Za-z-][\w-]*(\((?:[^()]|\([^()]*\))*\))?)/)){suffix+=m[1];rest=rest.slice(m[0].length)}
+else if(m=rest.match(/^(#[\w-]+|\[[^\]]*\])/)){suffix+=m[1];rest=rest.slice(m[0].length)}
+else{ok=false;break}
 }
-}catch(e){}
-return s.replace(/(^|[\s>+~,(])\.(me|him|all)(?![\w-])/g,function(m,p,t){return p+(t==='all'?':is('+A.me+','+A.him+')':':is('+A[t]+')')});
+if(!ok||!classes.length)return null;
+var alias=classes.filter(function(c){return BUB_AL_ME.has(c)||BUB_AL_HIM.has(c)||BUB_AL_ALL.has(c)||BUB_AL_TXT.has(c)});
+if(!alias.length)return null;
+var me=classes.some(function(c){return BUB_AL_ME.has(c)}),him=classes.some(function(c){return BUB_AL_HIM.has(c)});
+var txt=classes.every(function(c){return BUB_AL_TXT.has(c)});
+var other=classes.filter(function(c){return alias.indexOf(c)<0});
+return{dir:me&&him?'both':me?'me':him?'him':'all',txt:txt,suffix:(other.length?'.'+other.join('.'):'')+suffix};
+}
+function bubIs(dir){return dir==='me'?':is('+A.me+')':dir==='him'?':is('+A.him+')':':is('+A.me+','+A.him+')'}
+var out=[];/* {v,dir|null} dir 非 null 表示已映射的氣泡段，可與下一段折疊 */
+clean.forEach(function(tk){
+if(tk.t==='k'){out.push({v:tk.v===' '?' ':' '+tk.v+' ',comb:tk.v});return}
+var cl=classify(tk.v);
+if(!cl){out.push({v:tk.v});return}
+var prevComb=out.length&&out[out.length-1].comb?out[out.length-1].comb:null;
+var prevBub=null;
+for(var j=out.length-1;j>=0;j--){if(out[j].dir){prevBub=out[j];break}if(!out[j].comb)break}
+if(cl.txt){
+if(prevBub&&(prevComb===' '||prevComb==='>')){out.push({v:'*'+cl.suffix});return}
+out.push({v:bubIs(cl.dir)+cl.suffix,dir:cl.dir});return;
+}
+if(prevBub&&(prevComb===' '||prevComb==='>')&&!(prevBub.dir!=='all'&&cl.dir!=='all'&&prevBub.dir!==cl.dir)){
+/* 折疊：方向取標明的那邊，偽元素/附加類取後段（後段沒有就保留前段） */
+var dir=cl.dir!=='all'?cl.dir:prevBub.dir;
+out.pop();/* 組合符 */
+prevBub.dir=dir;
+prevBub.v=bubIs(dir)+(cl.suffix||prevBub.suffix||'');
+prevBub.suffix=cl.suffix||prevBub.suffix||'';
+return;
+}
+out.push({v:bubIs(cl.dir)+cl.suffix,dir:cl.dir,suffix:cl.suffix});
+});
+return out.map(function(o){return o.v}).join('');
+}catch(e){return s}
 }
 function bubWalk(text,A){
 let out='',i=0;const n=text.length;
@@ -17788,7 +17951,17 @@ else if(nm==='media'||nm==='supports')out+=pre+'{'+bubWalk(body,A)+'}';
 continue;
 }
 const sels=bubSplit(pre,',').map(s=>bubSel(s,A)).filter(Boolean).join(',');
-const decl=bubSplit(body,';').map(x=>x.trim()).filter(Boolean).map(x=>/^[-\w]+\s*:/.test(x)?(/!\s*important\s*$/i.test(x)?x:x+' !important'):'').filter(Boolean).join(';');
+const pseudoOnly=sels&&sels.split(',').every(x=>/::(before|after)/.test(x));
+const decl=bubSplit(body,';').map(x=>x.trim()).filter(Boolean).map(x=>{if(!/^[-\w]+\s*:/.test(x))return '';
+if(!pseudoOnly){
+/* gallery 的百分比/vw 寬度多半是寫給訊息列的，映射到氣泡會把短氣泡拉寬；版面屬性一律不讓自訂 CSS 改 */
+if(/^(min-)?width\s*:[^;]*(%|vw|vh)\s*(!\s*important)?$/i.test(x))return 'width:fit-content !important';
+if(/^(margin|margin-left|margin-right|align-self|justify-self|justify-content|align-items|flex|flex-grow|flex-shrink|flex-basis|float|clear|order)\s*:/i.test(x))return '';
+if(/^position\s*:\s*(absolute|fixed)\b/i.test(x))return '';
+if(/^(left|right|top|bottom|inset)\s*:/i.test(x))return '';
+if(/^transform\s*:[^;]*translate/i.test(x))return '';
+}
+x=x.replace(/^(min-)?width\s*:\s*(100(%|vw)|auto|stretch|-webkit-fill-available)\s*(!\s*important)?$/i,'width:fit-content').replace(/^display\s*:\s*(contents|inline-block|inline)\s*(!\s*important)?$/i,'display:block').replace(/^align-self\s*:\s*stretch\s*(!\s*important)?$/i,'align-self:auto').replace(/^flex(-grow)?\s*:\s*[1-9][^;]*$/i,'flex:none');return /!\s*important\s*$/i.test(x)?x:x+' !important'}).filter(Boolean).join(';');
 if(sels&&decl)out+=sels+'{'+decl+'}\n';
 }
 return out;
@@ -17810,6 +17983,7 @@ try{igApplyTheme()}catch(e){}
 try{wbApplyTheme()}catch(e){}
 }
 function bubPresetName(a){
+if(a==='moru')return '玻璃拟态';
 try{
 if(a==='im'){const id=imBubbleStyle();return (IM_BUBBLE_STYLES.find(s=>s.id===id)||{}).name||id}
 if(a==='ig')return (IG_THEMES.find(t=>t.id===igThemeId())||{}).name||'默认';
@@ -17849,7 +18023,7 @@ const BUB_TPLS=[
 ];
 function bubRenderHome(){
 const home=$('bubHome'),ed=$('bubEdit');if(!home||!ed)return;
-bubView='';
+bubView='';bubFromMoru=false;
 if(BUB_DRAFT){BUB_DRAFT=null;bubApplyAll()}
 home.classList.remove('hidden');ed.classList.add('hidden');
 if(curSec==='bubbles'){$('setTitle').textContent='APP 气泡更换';$('setBack').textContent='‹ 设置'}
@@ -17869,6 +18043,7 @@ bubTab=(sv.on&&sv.css.trim())?'css':'preset';
 BUB_DRAFT=bubTab==='css'?a:null;
 $('bubHome').classList.add('hidden');$('bubEdit').classList.remove('hidden');
 $('setTitle').textContent='气泡 · '+BUB_APPS[a].n;$('setBack').textContent='‹ 气泡';
+if(bubFromMoru)$('setBack').textContent='‹ moru';
 document.querySelector('#settingsScreen .app-body').scrollTop=0;
 bubDrawEditor(a);bubApplyAll();
 }
@@ -17879,7 +18054,8 @@ if(a==='im'&&!bubOn('im'))box.classList.add('im-theme-'+imBubbleStyle());
 const me=w==='me';
 if(a==='wx'){const r=mel('div','chat-message'+(me?' mine':''));const av=mel('img','av');setImg(av,me?meAv():petAv());const col=mel('div');col.append(mel('div','chat-bubble',t));r.append(av,col);box.append(r)}
 else if(a==='im'){const r=mel('div','im-row'+(me?' mine':''));r.append(mel('div','im-b',t));box.append(r)}
-else if(a==='ig'){const r=mel('div','ig-row'+(me?' mine':''));r.append(mel('div','ig-b',t));box.append(r)}
+else if(a==='ig'){const r=mel('div','ig-row'+(me?' mine':''));const wp=mel('div','ig-wrap');if(me)wp.append(mel('div','ig-qb ig-qb-pet','引用他的消息'));wp.append(mel('div','ig-b',t));r.append(wp);box.append(r)}
+else if(a==='moru'){const r=mel('div','moru-row'+(me?' mine':''));const col=mel('div','moru-col');col.append(mel('div','moru-b',t));r.append(col);box.append(r)}
 else{const r=mel('div','dm-row'+(me?' me':''));const av=mel('img');setImg(av,me?meAv():petAv());r.append(av,mel('div','dm-bub',t));box.append(r)}
 });
 return box;
@@ -17903,6 +18079,9 @@ const sv=bubSaved(a),active=sv.on&&sv.css.trim();
 if(a==='wx'){
 card.append(mel('h3','','微信经典气泡'),mel('p','','微信聊天气泡现在是经典样式：他是白色气泡、我是绿色气泡（带小尖角）。想换成别的样子，切到「自定义 CSS」，里面有现成模板可以一键套用。'));
 const b=btn('使用微信经典样式',()=>{bubSet('wx',{on:false});bubApplyAll();bubDrawEditor('wx');toast('已切回微信经典气泡')});b.style.marginTop='10px';card.append(b);
+}else if(a==='moru'){
+card.append(mel('h3','','moru 玻璃气泡'),mel('p','','moru 聊天气泡默认是微透灰色玻璃拟态：半透明磨砂底、细高光边、柔和阴影。想换成别的样子，切到「自定义 CSS」，里面有现成模板可以一键套用。'));
+const b=btn('使用 moru 玻璃气泡',()=>{bubSet('moru',{on:false});bubApplyAll();bubDrawEditor('moru');toast('已切回 moru 玻璃气泡')});b.style.marginTop='10px';card.append(b);
 }else{
 const list=a==='im'?IM_BUBBLE_STYLES:a==='ig'?IG_THEMES:WB_THEMES;
 const cur=a==='im'?imBubbleStyle():a==='ig'?igThemeId():wbThemeId();
@@ -17949,7 +18128,7 @@ help.append(mel('h3','','怎么写'));
 const li=(h)=>{const d=mel('div');d.innerHTML=h;return d};
 help.append(
 li('<code>.me</code> 代表我发的气泡，<code>.him</code> 代表他发的气泡，<code>.all</code> 代表两边。'),
-li('也可以直接粘贴 gallery 等网站的气泡 CSS：<code>.message-sent</code>、<code>.message-received</code>、<code>.sent</code>、<code>.received</code>、<code>.bubble</code> 等常见类名会自动对应到当前 APP 的气泡。'),
+li('也可以直接粘贴 gallery 等网站的气泡 CSS：<code>.message-sent</code>、<code>.message-received</code>、<code>.msg-in</code>、<code>.msg-out</code>、<code>.message-left</code>、<code>.message-right</code>、<code>.bubble</code>、<code>.msg-bubble</code> 等常见类名（包括带 border-image 图片边框的）会自动对应到当前 APP 的气泡。'),
 li('每条属性会自动加上 <code>!important</code>，直接写就行。上面的预览是实时的。'),
 li('做角标/小装饰：<code>.him::before{content:\'🎀\';position:absolute;left:-7px;top:-9px}</code>，气泡本身记得加 <code>position:relative</code>。'),
 li('图片气泡：<code>background:url(图片链接) center/cover</code>。'),
@@ -17994,8 +18173,7 @@ const cur=apiBase();
 let n=FALLBACK_APIS.findIndex(u=>u!==cur);
 const curIdx=FALLBACK_APIS.indexOf(cur);
 n=curIdx>=0?(curIdx+1)%FALLBACK_APIS.length:0;
-apiIdx=n;lsSet('l_netease_api_idx',String(n));LSX.removeItem('l_netease_api');
-const inp=$('apiSetting');if(inp)inp.value='';
+apiIdx=n;lsSet('l_netease_api_idx2',String(n));lsSet('l_netease_api_good',FALLBACK_APIS[n]);
 xlmApiLabel();toast('已切换备用接口：'+apiHost(FALLBACK_APIS[n]));
 xlmDiscLoaded=false;xlmLoadDiscovery(true);
 }
@@ -18182,10 +18360,324 @@ xlmShow('discover');xlmApiLabel();xlmRenderProfile();
 window.__xlmMusic={show:xlmShow,switchApi:xlmSwitchApi,setTimer:xlmSetTimer,loadDiscovery:xlmLoadDiscovery,heart:xlmHeart,roam:xlmRoam,apiBase:apiBase};
 }catch(__e){__rep(__e,12100)}
 
+/* ===== 葙载 Phase2：自己发语音（微信）＋ 锁手机 ＋ 拉黑（单 Load，照 siyu 规格） ===== */
+function xzRefBadge(row,msg){try{if(msg&&msg.refused){const b=document.createElement('span');b.className='xz-ref-badge';b.textContent='!';b.title='消息已发出，但被对方拒收了';row.append(b)}}catch(e){}}
+function setWxVoiceMode(on){const c=$('wxCompose');if(!c)return;c.classList.toggle('voice-mode',!!on);$('messageInput').classList.toggle('hidden',!!on);$('wxHoldBtn').classList.toggle('hidden',!on);$('wxVoiceBtn').innerHTML=on?'<svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="11" rx="2"/><path d="M6.5 10.5h.01M10 10.5h.01M13.5 10.5h.01M17 10.5h.01M7 14.5h10"/></svg>':'<svg viewBox="0 0 24 24"><path d="M5 10v4M8.5 7.5v9M12 5v14M15.5 7.5v9M19 10v4"/></svg>';$('wxVoiceBtn').title=on?'键盘输入':'语音输入';$('wxVoiceBtn').setAttribute('aria-label',$('wxVoiceBtn').title);if(on){$('plusMenu').classList.add('hidden');$('stickerPanel').classList.add('hidden')}else{$('messageInput').focus()}try{syncCompose()}catch(e){}}
+try{$('wxVoiceBtn').onclick=()=>setWxVoiceMode(!$('wxCompose').classList.contains('voice-mode'))}catch(__e){__rep(__e,14125)}
+const XZ_APPS=[
+{k:'wechat',n:'微信',chat:1,scr:['wechatScreen','chatScreen']},
+{k:'imessage',n:'iMessage',chat:1,scr:['imsgContactsScreen','imsgScreen','imsgInfoScreen']},
+{k:'moru',n:'moru',chat:1,scr:['moruContactsScreen','moruChatScreen']},
+{k:'instagram',n:'Instagram',chat:1,scr:['igScreen','igChatScreen','igChatSet']},
+{k:'weibo',n:'微博',chat:1,scr:['weiboScreen','wbProfScreen']},
+{k:'threads',n:'Threads',chat:1,scr:['threadsScreen']},
+{k:'music',n:'网易云音乐',scr:['musicScreen','musicSetScreen','musicTgScreen']},
+{k:'cinema',n:'一起看',scr:['cinemaScreen']},
+{k:'tarot',n:'塔罗',scr:['tarotScreen']},
+{k:'letter',n:'写信',scr:['lettersScreen','letterReadScreen','letterWriteScreen']},
+{k:'survey',n:'问卷',scr:['surveyScreen']},
+{k:'icity',n:'iCity',scr:['icityScreen']},
+{k:'call',n:'通话',scr:['callScreen']},
+{k:'pet',n:'陪伴',scr:['petScreen']},
+{k:'phone',n:'他的手机',scr:['petPhoneScreen']},
+{k:'shop',n:'商城',scr:['shopScreen','shopMeScreen','ordersScreen']},
+{k:'notes',n:'备忘录',scr:['notesScreen']}
+];
+const XZ_CHAT_APPS=XZ_APPS.filter(a=>a.chat).map(a=>a.k);
+const xzAppName=k=>{const a=XZ_APPS.find(v=>v.k===k);return a?a.n:k};
+const xzAppOfScreen=id=>{const a=XZ_APPS.find(v=>v.scr.includes(id));return a?a.k:null};
+const XZ_BEG_KW=['求','解','解锁','放我','放开','开锁','别锁','不要锁','求求','拜托'];
+function xzLockCfg(){const d={prob:5,tick:60,soften:50,apps:null,text:'我已经把你的APP锁起来了',softenLines:'',refuseLines:'',state:null,last:0,lastBeg:0,lastRoll:0};const v=J('l_lockphone',null);return Object.assign(d,(v&&typeof v==='object')?v:{})}
+function xzLockSave(c){S('l_lockphone',c)}
+function xzLockApps(){const c=xzLockCfg();if(Array.isArray(c.apps))return c.apps.filter(k=>XZ_APPS.some(a=>a.k===k));return XZ_APPS.filter(a=>!a.chat).map(a=>a.k)}
+function xzBlockCfg(){const d={prob:3,tick:120,agree:50,state:{},last:0};const v=J('l_blockphone',null);const o=Object.assign(d,(v&&typeof v==='object')?v:{});if(!o.state||typeof o.state!=='object')o.state={};return o}
+function xzBlockSave(c){S('l_blockphone',c)}
+function xzLockMap(c){if(!c.state)return{};if(Array.isArray(c.state.apps)){const m={};c.state.apps.forEach(k=>{m[k]={ts:c.state.ts||Date.now(),until:c.state.until}});c.state={apps:m};return m}if(c.state.apps&&typeof c.state.apps==='object')return c.state.apps;return{}}
+function xzLockedApps(){const m=xzLockMap(xzLockCfg());return Object.keys(m).filter(k=>Date.now()<m[k].until)}
+function xzIsBlocked(appK){const st=xzBlockCfg().state[appK];return !!(st&&Date.now()<st.until)}
+function xzUnlock(appK){const c=xzLockCfg();const m=xzLockMap(c);if(appK)delete m[appK];else Object.keys(m).forEach(k=>delete m[k]);c.state=Object.keys(m).length?{apps:m}:null;xzLockSave(c);const ov=$('xzLockOv');if(ov&&(!appK||ov.dataset.app===appK))ov.remove()}
+function xzLockShow(appK){
+if(!appK)appK=xzLockedApps()[0];
+let ov=$('xzLockOv');if(ov)ov.remove();
+ov=mel('div','xz-lock-ov');ov.id='xzLockOv';ov.dataset.app=appK||'';
+const card=mel('div','xz-lock-card');
+const av=mel('img','xz-lock-av');av.alt='';setImg(av,petAv());
+card.append(av,mel('div','xz-lock-nm',petName()),mel('div','xz-lock-tx',xzLockCfg().text||'我已经把你的APP锁起来了'),mel('div','xz-lock-tx',appK?('「'+xzAppName(appK)+'」被锁住了'):''));
+card.append(btn('求他解锁',()=>xzAskPopup('lock',appK),'xz-lock-btn'),btn('等他放我出去',()=>{ov.remove();setScreen('homeScreen')},'xz-lock-btn plain'));
+ov.append(card);document.body.append(ov);
+}
+function xzAskPopup(kind,appK){
+const old=$('xzAskOv');if(old)old.remove();
+const ov=mel('div','xz-ask-ov');ov.id='xzAskOv';
+const card=mel('div','cg-card');
+const av=mel('img','cg-av');setImg(av,petAv());
+const isLock=kind==='lock';
+if(isLock&&!appK)appK=xzLockedApps()[0];
+const ph=isLock?((xzLockCfg().text||'我已经把你的APP锁起来了')+(appK?'（'+xzAppName(appK)+'）':'')):('他把你的'+xzAppName(appK)+'拉黑了');
+const tip=isLock?'求求他，说不定他就心软解锁了':'求求他，说不定他就把你拉回来';
+const st=mel('div','cg-st');
+const row=mel('div','cg-btns');
+const ok=mel('button','cg-ok',isLock?'求他解锁':'求解除拉黑');
+const no=mel('button','cg-no','先不求了');
+no.onclick=()=>ov.remove();
+ok.onclick=()=>{
+ok.disabled=no.disabled=true;row.style.display='none';
+st.textContent='对方正在思索要不要同意你的申请…';st.classList.add('think');
+setTimeout(()=>{
+st.classList.remove('think');row.style.display='flex';row.replaceChildren();
+const done=btn('知道了',()=>ov.remove(),'cg-ok');done.style.flex='1';row.append(done);
+if(isLock){
+const c=xzLockCfg();const m=xzLockMap(c);
+if(!appK||!m[appK]||Date.now()>=m[appK].until){st.textContent='已经解锁了';if(appK)xzUnlock(appK);return}
+const soft=(c.softenLines||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+const ref=(c.refuseLines||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+if(chance(c.soften)){const line=soft.length?pick(soft):'好吧，这次先放过你。';st.textContent='对方同意了你的申请：「'+line+'」';xzUnlock(appK);xzHisLine('wechat',line)}
+else{const line=ref.length?pick(ref):'不解。再求求看。';st.textContent='对方拒绝了你的申请：「'+line+'」';xzHisLine('wechat',line)}
+}else{
+const o=xzBlockCfg();const s=o.state[appK];
+if(!s||Date.now()>=s.until){st.textContent='已经把你拉回来了';xzRenderBlockSet();return}
+s.req=(s.req||0)+1;
+if(chance(o.agree)){delete o.state[appK];xzBlockSave(o);st.textContent='对方同意了你的申请，把你从'+xzAppName(appK)+'拉回来了'}
+else{s.until=Date.now()+24*3600000;xzBlockSave(o);st.textContent=s.req>=3?'对方拒绝了你的申请，只能等保底24小时':'对方拒绝了你的申请，保底24小时后拉回来'}
+xzRenderBlockSet();
+}
+},randInt(1800,3200));
+};
+row.append(ok,no);
+card.append(av,mel('div','cg-nm',petName()),mel('div','cg-ph',ph),mel('div','cg-tip2',tip),row,st);
+ov.append(card);document.body.append(ov);
+}
+function xzHisLine(appK,text){
+try{
+if(appK==='wechat')addMsg({m:0,t:text});
+else if(appK==='moru')addMoruMsg(0,text);
+else if(appK==='imessage')addImMsg(0,text);
+else if(appK==='instagram')igPushPet({k:'t',t:text});
+else if(appK==='threads')thPushPet({k:'t',t:text});
+else if(appK==='weibo'){const th=WB_DMS['pet']||(WB_DMS['pet']=[]);th.push({id:uid(),from:'pet',k:'t',t:text,ts:Date.now()});saveWbDms();if(activeScreen==='weiboScreen')renderWeibo()}
+}catch(e){}
+}
+function xzBegCheck(appK,text){
+if(!text)return false;
+const c=xzLockCfg();
+const locked=xzLockedApps();
+if(!locked.length)return false;
+if(!XZ_BEG_KW.some(k=>text.includes(k)))return false;
+const now=Date.now();
+if(now-(c.lastBeg||0)<15000)return true;
+c.lastBeg=now;xzLockSave(c);
+const soft=(c.softenLines||'').split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+const ref=(c.refuseLines||'').split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+setTimeout(()=>{
+if(chance(xzLockCfg().soften)){const ov=$('xzLockOv');xzUnlock((ov&&locked.includes(ov.dataset.app))?ov.dataset.app:pick(locked));xzHisLine(appK,soft.length?pick(soft):'好吧，这次先放过你。')}
+else xzHisLine(appK,ref.length?pick(ref):'不解。再求求看。');
+},900);
+return true;
+}
+function xzRefuseSend(appK,text){
+const sys='消息已发出，但被对方拒收了';
+try{
+if(appK==='wechat'){addMsg({m:1,t:text,refused:1});addMsg({k:'sys',t:sys})}
+else if(appK==='moru'){addMoruMsg(1,text,{refused:1});addMoruMsg(0,sys,{k:'sys'})}
+else if(appK==='imessage'){addImMsg(1,text,{refused:1});addImMsg(0,sys,{k:'sys'})}
+else if(appK==='instagram'){IG.chat.push({id:uid(),m:1,k:'t',t:text,refused:1,ts:Date.now()},{id:uid(),m:0,k:'sys',t:sys,ts:Date.now()});saveIg();if(activeScreen==='igChatScreen')renderIgChat()}
+else if(appK==='threads'){TH.push({id:uid(),m:1,k:'t',t:text,refused:1,ts:Date.now(),lk:{}},{id:uid(),m:0,k:'sys',t:sys,ts:Date.now(),lk:{}});saveTh();renderThreads()}
+else if(appK==='weibo'){const th=WB_DMS['pet']||(WB_DMS['pet']=[]);th.push({id:uid(),from:'me',k:'t',t:text,refused:1,rd:0,ts:Date.now()},{id:uid(),from:'sys',k:'sys',t:sys,ts:Date.now()});saveWbDms();renderWeibo()}
+}catch(e){}
+}
+function xzLoop(){
+try{
+const lsEl=$('lockScreen');if(lsEl&&!lsEl.classList.contains('hidden'))return;
+const now=Date.now();
+/* 锁手机：勾选=可被锁池，每次随机锁1-3个，可叠加，永不全锁池；逐个到期/随机解锁 */
+let lc=xzLockCfg();const lm=xzLockMap(lc);let lchanged=false;
+Object.keys(lm).forEach(k=>{if(now>=lm[k].until){delete lm[k];lchanged=true;const ov=$('xzLockOv');if(ov&&ov.dataset.app===k)ov.remove();toast(petName()+' 把'+xzAppName(k)+'解锁了')}});
+if(Object.keys(lm).length&&now-(lc.lastRoll||0)>=60000){lc.lastRoll=now;lchanged=true;if(chance(3)){const k=pick(Object.keys(lm));delete lm[k];const ov=$('xzLockOv');if(ov&&ov.dataset.app===k)ov.remove();toast(petName()+' 把'+xzAppName(k)+'解锁了')}}
+lc.state=Object.keys(lm).length?{apps:lm}:null;
+if(!lc.last){lc.last=now;lchanged=true}
+else if(now-lc.last>=Math.max(1,lc.tick)*60000){
+lc.last=now;lchanged=true;
+const poolAll=xzLockApps();
+const pool=poolAll.filter(k=>!lm[k]);
+const room=Math.max(0,poolAll.length-1-Object.keys(lm).filter(k=>poolAll.includes(k)).length);
+if(pool.length&&room>0&&chance(lc.prob)){
+const n=Math.min(room,pool.length,1+Math.floor(Math.random()*3));
+const ks=pool.slice().sort(()=>Math.random()-.5).slice(0,n);
+ks.forEach(k=>{lm[k]={ts:now,until:now+(5+Math.floor(Math.random()*26))*60000}});
+lc.state={apps:lm};
+toast(petName()+' 把你的'+ks.map(xzAppName).join('、')+'锁起来了');
+const cur=xzAppOfScreen(activeScreen);
+if(cur&&ks.includes(cur))xzLockShow(cur);
+}
+}
+if(lchanged)xzLockSave(lc);
+/* 拉黑：到期拉回 / 触发（每次只拉黑一个，可叠加，至少留一个窗口） */
+let bc=xzBlockCfg();let changed=false;
+Object.keys(bc.state).forEach(k=>{if(now>=bc.state[k].until){delete bc.state[k];changed=true;toast(petName()+' 把你从'+xzAppName(k)+'拉回来了')}});
+if(changed)xzBlockSave(bc);
+if(!bc.last){bc.last=now;xzBlockSave(bc)}
+else if(now-bc.last>=Math.max(1,bc.tick)*60000){
+bc.last=now;
+const free=XZ_CHAT_APPS.filter(k=>!bc.state[k]);
+if(free.length>1&&chance(bc.prob)){
+const k=pick(free);
+bc.state[k]={ts:now,until:now+24*3600000,req:0};
+xzBlockSave(bc);
+toast(petName()+' 拉黑了你的'+xzAppName(k));
+}else xzBlockSave(bc);
+}
+}catch(e){}
+}
+try{setInterval(xzLoop,5000)}catch(__e){__rep(__e,14127)}
+try{
+const _xzSetScreen=setScreen;
+setScreen=function(id){
+if(id!=='settingsScreen'){
+const appK=xzAppOfScreen(id);
+if(appK&&xzLockedApps().includes(appK)){xzLockShow(appK);return}
+}
+return _xzSetScreen(id);
+};
+}catch(__e){__rep(__e,14128)}
+function xzWrapSend(name,appK,inputId){
+try{
+const orig=eval(name);
+const wrapped=function(){
+const inp=inputId?$(inputId):null;
+const text=inp?inp.value.trim():'';
+if(arguments.length&&arguments[0]&&xzIsBlocked(appK)){xzRefuseSend(appK,'[表情包]');return}
+if(text&&!(arguments.length&&arguments[0])){
+if(xzIsBlocked(appK)){inp.value='';xzRefuseSend(appK,text);return}
+const r=orig.apply(this,arguments);
+xzBegCheck(appK,text);
+return r;
+}
+return orig.apply(this,arguments);
+};
+eval(name+'=wrapped');
+}catch(e){}
+}
+xzWrapSend('sendMessage','wechat','messageInput');
+xzWrapSend('sendIm','imessage','imInput');
+xzWrapSend('sendMoru','moru','moruInput');
+xzWrapSend('igSend','instagram','igInput');
+xzWrapSend('thSend','threads','thInput');
+try{$('imSend').onclick=()=>sendIm()}catch(e){}
+try{$('moruSendBtn').onclick=()=>sendMoru()}catch(e){}
+window.__xzWbSend=function(contactId,text,inp){
+if(contactId!=='pet')return false;
+if(xzIsBlocked('weibo')){if(inp)inp.value='';xzRefuseSend('weibo',text);return true}
+xzBegCheck('weibo',text);
+return false;
+};
+function xzNumRow(box,label,val,min,max,onSave,suffix){
+const row=mel('div','xz-row');row.append(mel('span','xz-lb',label));
+const inp=mel('input','xz-num');inp.type='number';inp.min=min;inp.max=max;inp.value=val;
+inp.onchange=()=>{let v=Number(inp.value);if(isNaN(v))v=val;v=Math.min(max,Math.max(min,v));inp.value=v;onSave(v);toast('已保存')};
+const wrap=mel('span','xz-numwrap');wrap.append(inp,mel('span','xz-suf',suffix||''));
+row.append(wrap);
+box.append(row);
+}
+function xzFmtLeft(ms){const m=Math.max(0,Math.ceil(ms/60000));if(m>=60)return Math.floor(m/60)+'小时'+(m%60?((m%60)+'分钟'):'');return m+'分钟'}
+function xzRenderLockSet(){
+const box=$('xzLockView');if(!box)return;box.replaceChildren();
+const card=mel('div','settings-card');box.append(card);
+card.append(mel('h3','','锁手机'));
+card.append(mel('p','subnote','勾选的是「可以被锁的」APP。每次触发他随机锁其中1到3个，可以慢慢叠加，不会一次全锁，设置永远不会被锁。求解锁一个一个APP分开求，弹窗里他思索后决定；也可以在聊天里打字求他。锁住5到30分钟后会自动解锁。'));
+const c=xzLockCfg();
+xzNumRow(card,'主动锁手机的概率',c.prob,0,100,v=>{const o=xzLockCfg();o.prob=v;xzLockSave(o)},'%');
+xzNumRow(card,'判定间隔',c.tick,1,10080,v=>{const o=xzLockCfg();o.tick=v;xzLockSave(o)},'分钟');
+xzNumRow(card,'求他时他心软解锁的概率',c.soften,0,100,v=>{const o=xzLockCfg();o.soften=v;xzLockSave(o)},'%');
+card.append(mel('div','xz-lab','可以被锁的APP（自己勾选）'));
+const apps=xzLockApps();
+XZ_APPS.forEach(a=>{
+const row=mel('label','xz-check');
+const ck=mel('input');ck.type='checkbox';ck.checked=apps.includes(a.k);
+ck.onchange=()=>{const o=xzLockCfg();let cur=xzLockApps();if(ck.checked){if(!cur.includes(a.k))cur.push(a.k)}else cur=cur.filter(k=>k!==a.k);o.apps=cur;xzLockSave(o);toast('已保存')};
+row.append(ck,mel('span','',a.n+(a.chat?'（聊天）':'')));
+card.append(row);
+});
+card.append(mel('div','xz-lab','锁屏上他说的话'));
+const tx=mel('input','xz-text');tx.value=c.text||'';tx.maxLength=40;tx.placeholder='我已经把你的APP锁起来了';
+tx.onchange=()=>{const o=xzLockCfg();o.text=tx.value.trim()||'我已经把你的APP锁起来了';xzLockSave(o);toast('已保存')};
+card.append(tx);
+card.append(mel('div','xz-lab','他心软时说的话（一行一句，留空用默认）'));
+const sl=mel('textarea','xz-ta');sl.value=c.softenLines||'';sl.placeholder='好吧，这次先放过你。';
+sl.onchange=()=>{const o=xzLockCfg();o.softenLines=sl.value;xzLockSave(o);toast('已保存')};
+card.append(sl);
+card.append(mel('div','xz-lab','他拒绝时说的话（一行一句，留空用默认）'));
+const rl=mel('textarea','xz-ta');rl.value=c.refuseLines||'';rl.placeholder='不解。再求求看。';
+rl.onchange=()=>{const o=xzLockCfg();o.refuseLines=rl.value;xzLockSave(o);toast('已保存')};
+card.append(rl);
+const lockedNow=xzLockedApps();
+card.append(mel('div','xz-lab','现在被锁着的APP'));
+if(!lockedNow.length)card.append(mel('p','subnote','现在没有APP被锁着。'));
+lockedNow.forEach(k=>{
+const m=xzLockMap(xzLockCfg());
+const row=mel('div','xz-st-row');const top=mel('div','xz-st-top');
+top.append(mel('span','xz-st-name',xzAppName(k)));
+top.append(btn('求他解锁',()=>xzAskPopup('lock',k),'xz-req-btn'));
+row.append(top);
+row.append(mel('div','xz-st-sub xz-blocked','已被锁 · 还剩'+xzFmtLeft(m[k].until-Date.now())));
+card.append(row);
+});
+}
+function xzRenderBlockSet(){
+const box=$('xzBlockView');if(!box)return;box.replaceChildren();
+const card=mel('div','settings-card');box.append(card);
+card.append(mel('h3','','拉黑'));
+card.append(mel('p','subnote','他会按概率拉黑你的聊天APP，每次只拉黑一个，可以慢慢叠加，但至少留一个能沟通的窗口。被拉黑的APP发消息会被拒收。在这里点「请求解除」，弹窗里他思索后决定；每个APP最多请求3次，被拒绝或一直不请求，24小时后也会自动拉回来。'));
+const c=xzBlockCfg();
+xzNumRow(card,'主动拉黑的概率',c.prob,0,100,v=>{const o=xzBlockCfg();o.prob=v;xzBlockSave(o)},'%');
+xzNumRow(card,'判定间隔',c.tick,1,10080,v=>{const o=xzBlockCfg();o.tick=v;xzBlockSave(o)},'分钟');
+xzNumRow(card,'请求解除时他同意的概率',c.agree,0,100,v=>{const o=xzBlockCfg();o.agree=v;xzBlockSave(o)},'%');
+card.append(mel('div','xz-lab','各APP状态'));
+XZ_CHAT_APPS.forEach(k=>{
+const st=c.state[k];
+const row=mel('div','xz-st-row');
+const top=mel('div','xz-st-top');
+top.append(mel('span','xz-st-name',xzAppName(k)));
+if(st&&Date.now()<st.until){
+if((st.req||0)<3)top.append(btn('请求解除',()=>xzAskPopup('block',k),'xz-req-btn'));
+else top.append(mel('span','subnote','只能等保底'));
+row.append(top);
+row.append(mel('div','xz-st-sub xz-blocked','已被拉黑 · 保底还剩'+xzFmtLeft(st.until-Date.now())+' · 已请求'+(st.req||0)+'/3次'));
+}else{top.append(mel('span','xz-ok','正常'));row.append(top)}
+card.append(row);
+});
+}
+try{
+SEC_TITLES.lockphone='锁手机';SEC_TITLES.blockphone='拉黑';
+const body=document.querySelector('#settingsScreen .app-body');
+if(body&&!$('sec-lockphone')){
+const sec=mel('div','set-sec hidden');sec.id='sec-lockphone';
+const view=mel('div');view.id='xzLockView';sec.append(view);body.append(sec);
+}
+if(body&&!$('sec-blockphone')){
+const sec=mel('div','set-sec hidden');sec.id='sec-blockphone';
+const view=mel('div');view.id='xzBlockView';sec.append(view);body.append(sec);
+}
+const dataSec=$('sec-data');
+if(dataSec&&!$('xzCheckUpdate')){
+const card=mel('div','settings-card');card.style.marginTop='12px';
+card.append(mel('h3','','网站更新'));
+const vi=mel('div','subnote','当前版本：20261220-2');vi.id='xzVerInfo';card.append(vi);
+const acts=mel('div','backup-actions');
+const cb=mel('button','','检查更新');cb.id='xzCheckUpdate';acts.append(cb);card.append(acts);
+card.append(mel('div','subnote','打开网站、切回前台、点按屏幕时会自动检查，停留时每分钟也会检查；有新版会自动刷新一次，不用自己反复刷新。不要清浏览器网站数据，会删掉聊天记录和语音库。'));
+dataSec.append(card);
+}
+const _xzShowSec=showSec;
+showSec=function(id){_xzShowSec(id);if(id==='lockphone')xzRenderLockSet();if(id==='blockphone')xzRenderBlockSet()};
+}catch(__e){__rep(__e,14129)}
+window.__xz={lockCfg:xzLockCfg,lockSave:xzLockSave,blockCfg:xzBlockCfg,blockSave:xzBlockSave,loop:xzLoop,beg:xzBegCheck,refuse:xzRefuseSend,lockedApps:xzLockedApps,lockApps:xzLockApps,isBlocked:xzIsBlocked,showLock:xzLockShow,ask:xzAskPopup,apps:XZ_APPS,chatApps:XZ_CHAT_APPS,renderLockSet:xzRenderLockSet,renderBlockSet:xzRenderBlockSet};
+
+
 try{window.__appReady=1;
 }catch(__e){__rep(__e,11148)}
 var __ls;try{__ls=document.getElementById("lockScreen")
 }catch(__e){__rep(__e,11149)}window.__s=11149;if(__ls)__ls.classList.remove("booting");
+/*XZ_MAIN_END_20261220-2*/
 </script>
 <script>
 /* 离线状态模块：网络 / 本地数据 / 持久化存储 / 写入失败提醒。独立运行，出错不影响 APP */
@@ -18251,18 +18743,102 @@ var iv=setInterval(function(){
 })();
 </script>
 <script>
-/* Service Worker：页面完全加载后再注册，不影响开屏 / 解锁 / 点击；注册失败不影响任何功能 */
+/* Service Worker + 自动更新（照自用站 v17 robust）：打开/切回前台/联网/点按/每60秒检查 sw.js 版本（只抓小文件），
+ * 有新版先让新 SW 接管再自动刷新一次；正在打字（输入框聚焦且有字）时延后。
+ * 版本检查 fetch 带 __vcheck，SW 不拦截/不缓存，避免读到旧 sw.js 永远以为是最新版。
+ * 以后每次发版记得一起 bump 四件套：sw.js 的 VERSION、下面 XZ_SW_VER、meta xz-version＋XZ_VERSION、mainApp 尾部 XZ_MAIN_END 标记。 */
 (function(){
+var XZ_VERSION='20261220-2',XZ_SW_VER=13;
+var checking=false,pendingVer=null,updTimer=null,regRef=null,lastCheck=0,waitingSW=false,reloading=false;
+var hadController=false;try{hadController=!!(navigator.serviceWorker&&navigator.serviceWorker.controller)}catch(e){}
+function busy(){var a=document.activeElement;if(!a)return false;
+if((a.tagName==='INPUT'||a.tagName==='TEXTAREA')&&a.value&&a.value.trim())return true;
+if(a.isContentEditable&&a.textContent&&a.textContent.trim())return true;return false}
+function guard(v){try{var p=(sessionStorage.getItem('xz_reloaded_version')||'').split('|');
+if(p[0]!==v)return{count:0,at:0};var g={count:Number(p[1]||0),at:Number(p[2]||0)};
+if(g.count>0&&Date.now()-g.at>10*60*1000)return{count:0,at:0};return g}catch(e){return{count:0,at:0}}}
+function doReload(v){if(reloading)return;reloading=true;var g=guard(v);
+try{sessionStorage.setItem('xz_reloaded_version',v+'|'+(g.count+1)+'|'+Date.now())}catch(e){}
+try{toast('发现新版本，正在更新…')}catch(_){}
+var url=location.pathname+'?v='+encodeURIComponent(v)+'&lfresh='+Date.now()+'-'+Math.floor(Math.random()*1e9)+(location.hash||'');
+window.__xzReloadAttempt=url;
+setTimeout(function(){try{location.replace(url)}catch(e){try{location.reload()}catch(_){}}},500)}
+function maybeReload(v){
+if(!v||reloading)return;
+var g=guard(v);if(g.count>=3)return;
+if(g.count>0&&Date.now()-g.at<15000){clearTimeout(updTimer);updTimer=setTimeout(function(){maybeReload(v)},16000);return}
+pendingVer=v;
+if(busy()){clearTimeout(updTimer);updTimer=setTimeout(function(){maybeReload(pendingVer)},15000);return}
+if(regRef&&!waitingSW){waitingSW=true;var done=false;
+var go=function(){if(done)return;done=true;waitingSW=false;doReload(v)};
+try{var pr=regRef.update();if(pr&&pr.then)pr.then(function(){setTimeout(go,800)},go);else setTimeout(go,800)}catch(e){go()}
+setTimeout(go,6000);return}
+if(!waitingSW)doReload(v)}
+function verCmp(a,b){var pa=String(a).split('-'),pb=String(b).split('-');
+if(pa[0]!==pb[0])return pa[0]>pb[0]?1:-1;var na=Number(pa[1]||0),nb=Number(pb[1]||0);
+return na===nb?0:(na>nb?1:-1)}
+function fetchHead(url,headers){return fetch(url,{cache:'no-store',credentials:'same-origin',headers:headers})
+.then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);
+if(r.body&&r.body.getReader){var rd=r.body.getReader(),buf='',dec=null;
+try{dec=new TextDecoder()}catch(_){}
+var step=function(){return rd.read().then(function(x){
+if(x.done||buf.length>8192){try{rd.cancel()}catch(_){}return buf}
+buf+=dec?dec.decode(x.value,{stream:true}):String.fromCharCode.apply(null,x.value);
+return step()})};return step()}
+return r.text().then(function(t){return t.slice(0,8192)})})}
+function checkUpdate(manual,retry){
+if(typeof fetch==='undefined'||!/^https?:$/.test(location.protocol))return Promise.resolve(null);
+if(document.hidden&&!manual)return Promise.resolve(null);
+var now=Date.now();
+if(checking)return Promise.resolve(null);
+if(!manual&&now-lastCheck<20000)return Promise.resolve(null);
+lastCheck=now;checking=true;
+if(regRef){try{regRef.update()}catch(_){}}
+var bust=now+'-'+Math.floor(Math.random()*1e9);
+var fail=function(reason){checking=false;
+if(manual&&!retry)return new Promise(function(res){setTimeout(function(){res(checkUpdate(true,1))},1500)});
+if(manual){try{toast('检查更新失败：'+reason+'，请完全关掉页面再打开试试（不要清网站数据）')}catch(_){}}
+return null};
+return fetchHead('./sw.js?__vcheck='+bust,{'Cache-Control':'no-cache','Pragma':'no-cache'})
+.then(function(t){
+var m=t.match(/VERSION\s*=\s*['"]v(\d+)['"]/);var v=m?Number(m[1]):null;
+if(v&&v>XZ_SW_VER){checking=false;maybeReload('sw'+v);return v}
+return fetchHead('./index.html?__vcheck='+bust,{'Cache-Control':'no-cache','Range':'bytes=0-4095'})
+.then(function(h){checking=false;
+var mm=h.match(/xz-version" content="([\d-]+)"/);
+if(mm&&verCmp(mm[1],XZ_VERSION)>0){maybeReload('web'+mm[1]);return mm[1]}
+if(v!==null&&v<XZ_SW_VER){
+if(manual&&!retry){try{toast('读到旧缓存，正在重新检查…')}catch(_){}
+return new Promise(function(res){setTimeout(function(){res(checkUpdate(true,1))},1500)})}
+if(manual){try{toast('服务器还是旧版 v'+v+'，请完全关掉页面再打开（不要清网站数据）')}catch(_){}}
+return v}
+if(manual){try{toast(mm?'已经是最新版了':'检查更新失败：读不到服务器版本，请完全关掉页面再打开试试')}catch(_){}}
+return mm?mm[1]:v});
+return v}).catch(function(e){
+return fail(e&&e.message?e.message:String(e||'网络异常'))})}
+window.__xzUpdate={version:XZ_VERSION,swVer:XZ_SW_VER,check:checkUpdate,maybeReload:maybeReload,pending:function(){return pendingVer}};
+document.addEventListener('visibilitychange',function(){if(!document.hidden)checkUpdate()});
+window.addEventListener('pageshow',function(){checkUpdate()});
+window.addEventListener('focus',function(){checkUpdate()});
+window.addEventListener('online',function(){checkUpdate()});
+document.addEventListener('pointerdown',function(){checkUpdate()},{passive:true});
+setInterval(function(){if(!document.hidden)checkUpdate()},60*1000);
+var cb=document.getElementById('xzCheckUpdate');if(cb)cb.onclick=function(){checkUpdate(true)};
 if(!('serviceWorker' in navigator)||!/^https?:$/.test(location.protocol))return;
 navigator.serviceWorker.addEventListener('message',function(e){
-var d=e.data||{};
-if(d.type==='SHELL_UPDATED'){try{toast('新版本已下载，完全关闭后重新打开 APP 即可生效')}catch(_){}}
+var d=e.data||{};var mv=d.version?Number(String(d.version).replace(/\D/g,'')):null;
+if(d.type==='SW_UPDATED'&&mv&&mv>XZ_SW_VER)maybeReload('sw'+mv);
+else if(d.type==='SHELL_UPDATED')maybeReload('shell-'+(d.version||XZ_VERSION));
 });
-function reg(){
-navigator.serviceWorker.register('./sw.js').then(function(r){try{r.update()}catch(_){}}).catch(function(){});
-}
-if(document.readyState==='complete')setTimeout(reg,2500);
-else window.addEventListener('load',function(){setTimeout(reg,2500)});
+navigator.serviceWorker.addEventListener('controllerchange',function(){
+if(hadController)maybeReload(pendingVer||'sw-controller');hadController=true});
+navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(function(r){regRef=r;
+try{r.update()}catch(_){}
+if(r.waiting){try{r.waiting.postMessage({type:'SKIP_WAITING'})}catch(_){}maybeReload('sw-waiting')}
+r.addEventListener('updatefound',function(){var w=r.installing;if(w)w.addEventListener('statechange',function(){
+if(w.state==='installed'&&navigator.serviceWorker.controller)maybeReload('sw-installed')})});
+setTimeout(function(){checkUpdate()},800);
+}).catch(function(){setTimeout(function(){checkUpdate()},800)});
 })();
 </script>
 <style id="notes-light">
@@ -18661,7 +19237,7 @@ if(m.id==='msgMenu')follow(m);
   'use strict';
 
   /* ★ 以后升级公告：只需修改下面两个值（版本号 + 更新日期），并按需修改正文 */
-  var NB_VERSION = '1.2';
+  var NB_VERSION = '1.3';
   var NB_UPDATED = '2026.12.20';
   var NB_KEY = 'announcement_read_version';
   var NB_WAIT = 5; /* 滑到底部后需等待的秒数 */
@@ -18735,6 +19311,7 @@ if(m.id==='msgMenu')follow(m);
 '<h2>灵感借鉴</h2>' +
 '<p>一起看的功能以及美化参考：小红书我要学英语老师 4356852316</p>' +
 '<p>网易云页面美化灵感参考：小红书小狗咖啡猫老师 5435843310</p>' +
+'<p>拉黑功能灵感借鉴：小红书卿卿老师 26138668810</p>' +
 '<p>自己的灵感功能：Instagram、threads、商城所有功能以及商城通知、亲属卡、moru聊天APP、立绘陪伴、微博、iCity、塔罗、他的手机</p>' +
 '<hr class="nb-hr">' +
 '<h2>原作者指路</h2>' +
